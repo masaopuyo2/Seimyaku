@@ -2276,9 +2276,9 @@ summary { cursor: pointer; }
   const pick = (items, random) => items[Math.floor(random() * items.length)];
   const levelCap = plus => CAPS.findLast(([minimum]) => plus >= minimum)[1];
   const monsterLevelCap = mon => Math.max(levelCap(mon.plus), mon.caughtLevel ?? 0);
-  const XP_CURVE_VERSION = 1;
+  const XP_CURVE_VERSION = 2;
   const rankXPPercent = [85, 95, 100, 110, 125, 140, 150, 160, 180, 200];
-  const sizeXPPercent = [0, 100, 125, 150];
+  const legacySizeXPPercent = [0, 100, 125, 150];
   const baseXPRequired = lv => {
     const base = 38 + 7 * lv + Math.floor(lv * lv * .065);
     const growth = 1 + Math.min(.4, Math.max(0, lv - 5) * .04);
@@ -2287,8 +2287,8 @@ summary { cursor: pointer; }
   };
 
   function xpRequired(mon) {
-    const { rank, size } = SPECIES[mon.species];
-    return Math.floor(baseXPRequired(mon.lv) * rankXPPercent[rank] * sizeXPPercent[size] / 10000);
+    const { rank } = SPECIES[mon.species];
+    return Math.floor(baseXPRequired(mon.lv) * rankXPPercent[rank] / 100);
   }
 
   const slotsUsed = roster => roster.reduce((sum, mon) => sum + SPECIES[mon.species].size, 0);
@@ -2619,6 +2619,7 @@ summary { cursor: pointer; }
     for (const row of data.roster) {
       if (value.roster.length >= value.cap) break;
       if (!Number.isInteger(row?.species) || !SPECIES[row.species] || !Number.isInteger(row.uid) || row.uid < 1 || used.has(row.uid)) continue;
+      const def = SPECIES[row.species];
       const plus = int(row.plus, 0, 0, maxInt);
       const caughtLevel = int(row.caughtLevel, 0, 0, 99);
       const mon = newMonster(row.uid, row.species, int(row.lv, 1, 1, monsterLevelCap({ plus, caughtLevel })), plus);
@@ -2638,7 +2639,9 @@ summary { cursor: pointer; }
         if (data.xpCurveVersion === XP_CURVE_VERSION) {
           mon.xp = int(row.xp, 0, 0, required - 1);
         } else {
-          const previousRequired = baseXPRequired(mon.lv);
+          const base = baseXPRequired(mon.lv);
+          const previousRequired = data.xpCurveVersion === 1 ?
+            Math.floor(base * rankXPPercent[def.rank] * legacySizeXPPercent[def.size] / 10000) : base;
           const previousXP = int(row.xp, 0, 0, previousRequired - 1);
           mon.xp = Math.min(required - 1, Math.round(previousXP * required / previousRequired));
         }
@@ -2650,7 +2653,6 @@ summary { cursor: pointer; }
       }
       if (Array.isArray(row.seedStats)) mon.seedStats = STATS.map((_, i) => int(row.seedStats[i], 0, 0, Number.MAX_SAFE_INTEGER));
       const swap = row.swap;
-      const def = SPECIES[row.species];
       if ((swap?.slot === 0 || swap?.slot === 1) && canInheritTrait(swap.trait) &&
         !def.traits.slice(0, 3).includes(swap.trait)) mon.swap = { slot: swap.slot, trait: swap.trait };
       const learned = new Map();

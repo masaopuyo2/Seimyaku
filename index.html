@@ -517,6 +517,13 @@ button.unit:hover { border-color: #c1ba90; background: #253635e0; }
 .arena-card .crest { width: 35px; height: 43px; border-radius: 6px 6px 11px 11px; font-size: 1.13rem; }
 .arena-card.locked { opacity: .64; }
 .item-symbol { display: inline-grid; place-items: center; width: 34px; height: 34px; color: var(--gold); background: #3b342b; border: 1px solid #675642; border-radius: 7px; font-size: 1.16rem; flex: none; }
+.item-symbol.weapon-icon {
+  --weapon-icon-size: 40px;
+  width: var(--weapon-icon-size); height: var(--weapon-icon-size);
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+  border: 0; box-shadow: inset 0 0 0 1px #617979; background: #2c4147; vertical-align: middle;
+}
+.weapon-icon > img { display: block; width: 100%; height: 100%; object-fit: contain; image-rendering: pixelated; }
 .item-symbol.is-meat { color: #ffb89e; border-color: #715241; background: #44312e; }
 .item-symbol.is-heal { color: #c6ecb5; border-color: #496b51; background: #2c4032; }
 .item-symbol.is-mp { color: #bee4fa; border-color: #536e83; background: #2a3c48; }
@@ -561,6 +568,8 @@ summary { cursor: pointer; }
 .training-opponent { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 8px; }
 .training-opponent small, .forge-material > span { display: block; }
 .forge-form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin: 10px 0; }
+.forge-material > .forge-input { display: flex; align-items: center; gap: 5px; }
+.forge-input select { min-width: 0; width: 100%; }
 .forge-result { margin-top: 12px; }
 
 .modal-layer { position: fixed; z-index: 9; inset: 0; display: grid; place-items: center; padding: 12px; background: #081114da; }
@@ -576,6 +585,10 @@ summary { cursor: pointer; }
 .treasure-result small { color: var(--subtle); }
 .modal-body > p { color: #d9e7df; font-size: .88rem; margin: 5px 0 9px; }
 .dialog-actions { display: flex; justify-content: flex-end; gap: 6px; margin-top: 13px; }
+.duel-panel { margin-top: 12px; }
+.duel-panel > p { margin: 6px 0; color: var(--subtle); font-size: .85rem; }
+.duel-code { display: block; width: 100%; min-height: 84px; resize: vertical; margin-top: 6px; padding: 9px; background: #102025; color: var(--text); border: 1px solid #567273; border-radius: 8px; font: .9rem/1.45 ui-monospace, monospace; overflow-wrap: anywhere; }
+.duel-roster { display: grid; gap: 6px; margin-block: 8px 12px; }
 .modal-sub { margin-top: 10px; }
 .trait-list, .skill-row ul { list-style: none; padding: 0; font-size: .8rem; }
 .trait-list { margin-top: 6px; }
@@ -630,14 +643,14 @@ summary { cursor: pointer; }
   display: grid; grid-template-columns: 25px minmax(0, 1fr) auto 9px; align-items: center;
   gap: 6px; width: 100%; min-height: 43px; padding: 5px 7px; text-align: left;
 }
-.inventory-row .item-symbol { width: 25px; height: 25px; font-size: .85rem; }
+.inventory-row .item-symbol:not(.weapon-icon) { width: 25px; height: 25px; font-size: .85rem; }
 .inventory-row b { min-width: 0; font-size: .83rem; overflow-wrap: anywhere; }
 .inventory-count { color: #f0d094; font-size: .82rem; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .inventory-chevron { color: var(--subtle); text-align: right; }
 .inventory-detail { padding-top: 12px; }
 .inventory-feedback { margin: 6px 0; padding: 7px 9px; background: #244337; color: #d4f0d8; border-radius: 7px; }
 .item-target-header { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
-.item-target-header .item-symbol { width: 34px; height: 34px; flex: none; }
+.item-target-header .item-symbol.weapon-icon { --weapon-icon-size: 48px; }
 .item-target-header p { color: var(--subtle); font-size: .82rem; line-height: 1.45; margin: 3px 0 0; }
 .item-targets { display: grid; gap: 5px; margin-top: 5px; }
 .item-target { width: 100%; display: grid; grid-template-columns: 35px minmax(0, 1fr); justify-content: start; align-items: center; gap: 7px; text-align: left; padding: 5px 7px; }
@@ -662,7 +675,21 @@ summary { cursor: pointer; }
 .weapon-tier h2 { color: var(--gold); }
 .weapon-row > .btn { white-space: nowrap; }
 .weapon-equip { margin-top: 8px; }
-.weapon-equip select { width: 100%; }
+.weapon-equip h3 { margin-bottom: 5px; }
+.weapon-equipped { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 8px; }
+.weapon-caption { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 8px; }
+.weapon-equipped > .weapon-caption { flex: 1 1 190px; }
+.weapon-caption b, .weapon-caption small { display: block; }
+.weapon-equipped > .btn { margin-left: auto; }
+.weapon-pick-list { display: grid; gap: 5px; padding: 0 2px 2px; }
+.weapon-pick-list .inventory-row.btn { grid-template-columns: auto minmax(0, 1fr) auto 9px; }
+.weapon-pick-list .inventory-count { font-size: .76rem; }
+.weapon-deltas { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 5px; margin-top: 9px; }
+.weapon-deltas > div { padding: 5px 8px; border: 1px solid var(--line-soft); border-radius: 6px; font-size: .8rem; }
+.weapon-deltas dt { color: var(--subtle); }
+.weapon-deltas dd { margin: 2px 0 0; font-variant-numeric: tabular-nums; }
+.weapon-deltas .up { color: var(--mint); }
+.weapon-deltas .down { color: var(--alert); }
 .history-pages { margin-top: 7px; }
 .log-history ol { max-height: none; overflow: visible; }
 .setting-row > div { display: grid; font-size: .87rem; }
@@ -796,7 +823,7 @@ summary { cursor: pointer; }
   .unit-name { font-size: .71rem; }
   .battlefield { --slot-gap: 4px; }
   .shop-row { gap: 5px; }
-  .shop-row .item-symbol { width: 27px; height: 27px; }
+  .shop-row .item-symbol:not(.weapon-icon) { width: 27px; height: 27px; }
   .buy-actions .btn { padding-inline: 5px; }
   .stat-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .hub-team .mini-mon, .party-mini .mini-mon { gap: 5px; padding: 5px; }
@@ -1229,6 +1256,8 @@ summary { cursor: pointer; }
     starlitScepter: { name: '星祓いの王笏', tier: 7, cost: 13500, stats: { wis: 21, mp: 18 }, perk: 'statusRes', effect: '状態異常にかかる確率を軽減' },
   };
 
+  const isTradableWeapon = def => !def?.rewardOnly && Number.isFinite(def?.cost);
+
   // Base supplies remain available at every dungeon level.
   const GROUND_DROPS = [
     { id: 'salve', weight: 45 }, { id: 'tonic', weight: 30 },
@@ -1444,7 +1473,12 @@ summary { cursor: pointer; }
     { species: 832, lv: 71, scale: 1.36, hp: 24000, title: '氷晶の門', theme: 'water', element: 'tide' },
     { species: 831, lv: 77, scale: 1.40, hp: 28000, title: '月燈の門', theme: 'night', element: 'shade' },
     { species: 800, lv: 83, scale: 1.45, hp: 32000, title: '日蝕の門', theme: 'ember', element: 'ember' },
-    { species: 802, lv: 86, scale: 1.28, hp: 22000, actions: [1, 2], title: '逆流の核', theme: 'night', element: 'shade' },
+    { species: 802, lv: 86, scale: 1.28, hp: 22000, actions: [1, 2], title: '逆流の核', theme: 'night', element: 'shade',
+      escorts: [
+        { species: 801, lv: 84, scale: 1.09, hp: 10000 },
+        { species: 834, lv: 84, scale: 1.09, hp: 10000 },
+      ],
+    },
   ];
   const FINAL_DEEP_DUNGEON = {
     id: DUNGEONS.length, name: '終焉の星脈', desc: '七つの手掛かりが示した逆流の源。五つの階層を★級の守り手が封じている。',
@@ -2253,7 +2287,7 @@ summary { cursor: pointer; }
 
   Object.assign(globalThis.Seimyaku ??= {}, {
     RANKS, RANK_COUNTS, S_RANK, MEAT_RANK_MULTIPLIERS, MEAT_SIZE_MULTIPLIERS, STATS, BASE_SCALE, SIZES, DIFFICULTIES, TACTICS, ELEMENTS, TRAITS, ACTIONS, SKILLS, HIDDEN,
-    ITEMS, SEED_IDS, ARENA_PERMITS, WEAPONS, AILMENTS, GROUND_DROPS, CHEST_DROPS, VAULT_DROPS, GROUND_SUPPLY_UPGRADES, CHEST_SUPPLY_UPGRADES,
+    ITEMS, SEED_IDS, ARENA_PERMITS, WEAPONS, isTradableWeapon, AILMENTS, GROUND_DROPS, CHEST_DROPS, VAULT_DROPS, GROUND_SUPPLY_UPGRADES, CHEST_SUPPLY_UPGRADES,
     FAMILIES, DUNGEONS, S_DUNGEON, FINALE_DUNGEON, FINALE_BATTLES, SPECIES, BY_RANK, STARTERS, CAPS, ARENA, RECIPES, SPECIAL_RESULTS,
     RECIPE_BY_PAIR, DEX_REWARDS, advancedSkillAliases, pairKey, summitTrait, canInheritTrait, TRAINING, TRUE_TRAINING, TRAINING_ROOMS, TRAINING_OPPONENTS, FORGE_UNLOCK, LOCAL_SCOUTS,
     DEEP_DUNGEONS, FINAL_DEEP_DUNGEON, FINAL_DEEP_FLOORS, FINAL_DEEP_BOSS, STAR_CAVE, isAmaterasuDuel, crownforgeDragon, oracleFox, skyfireDragon, astralWingbeast,
@@ -3021,7 +3055,9 @@ summary { cursor: pointer; }
     for (const ally of allies) ally.effects = {};
     return {
       name, kind, allies,
-      enemies: enemies.map(({ species, lv, scale }, i) => unitFrom(enemyMonster(species, lv), 'e' + i, scale)),
+      enemies: enemies.map((entry, i) => kind === 'duel'
+        ? { ...unitFrom(entry, 'e' + i), uid: 0 }
+        : unitFrom(enemyMonster(entry.species, entry.lv), 'e' + i, entry.scale)),
       turn: 1, log: [], feed: {}, outcome: null, reward: [], preferred: null,
     };
   }
@@ -3411,7 +3447,8 @@ summary { cursor: pointer; }
         }
       }
     }
-    for (const unit of alive(battle.allies)) {
+    const recoveryTeam = battle.kind === 'duel' ? teams.flat() : battle.allies;
+    for (const unit of alive(recoveryTeam)) {
       if (!unit.recovery) continue;
       unit.hp = Math.min(unit.stats.hp, unit.hp + Math.ceil(unit.stats.hp * unit.recovery));
       unit.mp = Math.min(unit.stats.mp, unit.mp + Math.ceil(unit.stats.mp * unit.recovery));
@@ -3430,7 +3467,7 @@ summary { cursor: pointer; }
 (() => {
   'use strict';
 
-  const { SPECIES, BY_RANK, DUNGEONS, S_DUNGEON, FINALE_DUNGEON, FINALE_BATTLES, ARENA, RANKS, STATS, S_RANK, MEAT_RANK_MULTIPLIERS, MEAT_SIZE_MULTIPLIERS, ITEMS, SEED_IDS, ARENA_PERMITS, WEAPONS, CHEST_DROPS, VAULT_DROPS, CHEST_SUPPLY_UPGRADES,
+  const { SPECIES, BY_RANK, DUNGEONS, S_DUNGEON, FINALE_DUNGEON, FINALE_BATTLES, ARENA, RANKS, STATS, S_RANK, MEAT_RANK_MULTIPLIERS, MEAT_SIZE_MULTIPLIERS, ITEMS, SEED_IDS, ARENA_PERMITS, WEAPONS, isTradableWeapon, CHEST_DROPS, VAULT_DROPS, CHEST_SUPPLY_UPGRADES,
     TRAINING, TRUE_TRAINING, FORGE_UNLOCK,
     DEEP_DUNGEONS, FINAL_DEEP_DUNGEON, FINAL_DEEP_FLOORS, FINAL_DEEP_BOSS, STAR_CAVE, isAmaterasuDuel,
     TACTICS, SKILLS, DIFFICULTIES, canInheritTrait,
@@ -3445,7 +3482,8 @@ summary { cursor: pointer; }
   const battlefieldName = (dungeon, floor) => dungeon.name + ' B' + floor;
   const formatScoutRate = chance => chance > 0 && chance * 100 < .001 ? '<0.001%' : Number((chance * 100).toFixed(3)) + '%';
   const BATTLE_ITEM_LIMIT = '戦闘中の道具と肉は合わせて1ターンに1個まで。';
-  const MERCHANT_WEAPONS = Object.keys(WEAPONS).filter(id => Number.isFinite(WEAPONS[id].cost));
+  const DUEL_TURN_LIMIT = 100;
+  const MERCHANT_WEAPONS = Object.keys(WEAPONS).filter(id => isTradableWeapon(WEAPONS[id]));
   const FORGE_WEIGHTS = { 0: 60, 2: 27, 5: 10, 7: 3 };
   const MASTER_NAMES = ['ナギ', 'トワ', 'ミカ', 'ユズ', 'カナメ', 'シオン', 'レン', 'アサギ'];
 
@@ -3564,15 +3602,10 @@ summary { cursor: pointer; }
     return Math.min(1e9, normal * (wave % 10 === 0 ? 1.23 : 1));
   }
 
-  function streakRewards(wins) {
-    if (!wins) return { gold: 0, bag: {} };
-    const bag = {};
-    for (const [item, firstWin, interval] of [
-      ['steak', 5, 10], ['tonic', 10, 10], ['prime', 15, 15], ['elixir', 20, 20], ['mirror', 30, 30],
-    ]) {
-      if (wins >= firstWin) bag[item] = Math.min(99, 1 + Math.floor((wins - firstWin) / interval));
-    }
-    return { gold: Math.min(1e15, Math.floor(wins * 30 + wins ** 1.35 * 5)), bag };
+  const STREAK_ITEM_UNLOCKS = [['steak', 1], ['tonic', 10], ['prime', 15], ['elixir', 20]];
+
+  function streakRewards(wins, pendingItems = {}) {
+    return { gold: Math.min(1e15, Math.floor(wins * 30 + wins ** 1.35 * 5)), bag: { ...pendingItems } };
   }
 
   function snapshotExpedition(run, battle) {
@@ -3633,6 +3666,115 @@ summary { cursor: pointer; }
     if (isAmaterasuDuel(run, battle)) battle.enemies[0].statusRateScale = .25;
     return { run, battle: battle ? { ...battle, allies: members, enemies: battle.enemies.map(restoreUnit),
       newDiscoveries: new Set(battle.newDiscoveries) } : null };
+  }
+
+  const DUEL_CODE_PREFIX = 'SM1-';
+  const DUEL_CODE_LIMIT = 4096;
+  const DUEL_STAT_LIMIT = 1_000_000;
+  const duelMonsterFields = [
+    'species', 'lv', 'plus', 'caughtLevel', 'nickname', 'birth', 'seedStats', 'weapon', 'tactic', 'swap', 'skills',
+  ];
+  const duelInteger = (value, minimum, maximum) => Number.isSafeInteger(value) && value >= minimum && value <= maximum;
+
+  function duelObject(value, fields) {
+    return value !== null && typeof value === 'object' && !Array.isArray(value) &&
+      Object.keys(value).every(key => fields.includes(key));
+  }
+
+  function normalizeDuelParty(rows) {
+    if (!Array.isArray(rows) || rows.length < 1 || rows.length > 3) {
+      throw new Error('対戦コードには、1〜3体の編成が必要です。');
+    }
+    const monsters = Array.from(rows, (row, index) => {
+      const error = new Error(`${index + 1}体目の編成データが正しくありません。`);
+      if (!duelObject(row, duelMonsterFields) || !duelInteger(row.species, 1, SPECIES.length - 1) ||
+          !SPECIES[row.species] || !duelInteger(row.plus, 0, Number.MAX_SAFE_INTEGER)) throw error;
+      const species = SPECIES[row.species];
+      const caughtLevel = row.caughtLevel ?? 0;
+      if (!duelInteger(caughtLevel, 0, 99) ||
+          !duelInteger(row.lv, 1, monsterLevelCap({ plus: row.plus, caughtLevel }))) throw error;
+      const monster = newMonster(index + 1, row.species, row.lv, row.plus);
+      if (caughtLevel > levelCap(row.plus)) monster.caughtLevel = caughtLevel;
+      monster.sp = 0;
+      if (typeof row.tactic !== 'string' || !Object.hasOwn(TACTICS, row.tactic)) throw error;
+      monster.tactic = row.tactic;
+      if (row.nickname != null) {
+        const nickname = normalizeNickname(row.nickname);
+        if (nickname === null) throw error;
+        if (nickname) monster.nickname = nickname;
+      }
+      for (const [key, minimum] of [['birth', 1], ['seedStats', 0]]) {
+        if (row[key] == null) continue;
+        if (!Array.isArray(row[key]) || row[key].length !== STATS.length ||
+            !row[key].every(value => duelInteger(value, minimum, DUEL_STAT_LIMIT))) throw error;
+        monster[key] = [...row[key]];
+      }
+      if (row.weapon != null) {
+        if (typeof row.weapon !== 'string' || !Object.hasOwn(WEAPONS, row.weapon)) throw error;
+        monster.weapon = row.weapon;
+      }
+      if (row.swap != null) {
+        const swap = row.swap;
+        if (!duelObject(swap, ['slot', 'trait']) || !duelInteger(swap.slot, 0, 1) ||
+            typeof swap.trait !== 'string' || !canInheritTrait(swap.trait) ||
+            species.traits.slice(0, 3).includes(swap.trait)) throw error;
+        monster.swap = { slot: swap.slot, trait: swap.trait };
+      }
+      if (!Array.isArray(row.skills) || row.skills.length < 1 || row.skills.length > 5) throw error;
+      const learned = new Set();
+      monster.skills = row.skills.map(skill => {
+        if (!duelObject(skill, ['id', 'points']) || typeof skill.id !== 'string' ||
+            !Object.hasOwn(SKILLS, skill.id) || learned.has(skill.id)) throw error;
+        const definition = SKILLS[skill.id];
+        if ((definition.owner && definition.owner !== row.species) ||
+            !duelInteger(skill.points, 0, definition.max)) throw error;
+        learned.add(skill.id);
+        return { id: skill.id, points: skill.points };
+      });
+      if (species.specialSkill && !learned.has(species.specialSkill)) throw error;
+      return monster;
+    });
+    if (slotsUsed(monsters) > 3) throw new Error('対戦コードの編成が3枠を超えています。');
+    return monsters;
+  }
+
+  function duelBase64url(bytes) {
+    return btoa(String.fromCharCode(...bytes)).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+  }
+
+  function encodeDuelParty(monsters) {
+    const pickFields = monster => Object.fromEntries(duelMonsterFields
+      .filter(key => monster?.[key] != null).map(key => [key, monster[key]]));
+    const normalized = normalizeDuelParty(Array.isArray(monsters) ? monsters.map(pickFields) : monsters);
+    const json = JSON.stringify(normalized.map(pickFields));
+    const maxBytes = Math.floor((DUEL_CODE_LIMIT - DUEL_CODE_PREFIX.length) * 3 / 4);
+    if (json.length > maxBytes) throw new Error('編成データが大きすぎます。');
+    const bytes = new TextEncoder().encode(json);
+    if (bytes.length > maxBytes) throw new Error('編成データが大きすぎます。');
+    return DUEL_CODE_PREFIX + duelBase64url(bytes);
+  }
+
+  function decodeDuelParty(source) {
+    const invalid = '編成コードの形式が正しくありません。';
+    if (typeof source !== 'string' || source.length > DUEL_CODE_LIMIT * 2) throw new Error(invalid);
+    let code = source.trim();
+    if (/^https?:\/\//i.test(code)) {
+      try { code = new URL(code).hash; }
+      catch { throw new Error(invalid); }
+    }
+    if (code.startsWith('#duel=')) code = code.slice('#duel='.length);
+    if (!code.startsWith(DUEL_CODE_PREFIX) || code.length > DUEL_CODE_LIMIT) throw new Error(invalid);
+    const body = code.slice(DUEL_CODE_PREFIX.length);
+    if (!/^[A-Za-z0-9_-]+$/.test(body)) throw new Error(invalid);
+    let rows;
+    try {
+      const bytes = Uint8Array.from(atob(body.replace(/-/g, '+').replace(/_/g, '/')), char => char.charCodeAt(0));
+      if (duelBase64url(bytes) !== body) throw new Error(invalid);
+      rows = JSON.parse(new TextDecoder('utf-8', { fatal: true }).decode(bytes));
+    } catch {
+      throw new Error(invalid);
+    }
+    return normalizeDuelParty(rows);
   }
 
   class Game {
@@ -4036,7 +4178,10 @@ summary { cursor: pointer; }
       return true;
     }
 
-    merchantWeaponPrice(id) { return WEAPONS[id].cost * 2; }
+    merchantWeaponPrice(id) {
+      const def = WEAPONS[id];
+      return isTradableWeapon(def) ? def.cost * 2 : null;
+    }
 
     buyMerchantWeapon(id) {
       if (!this.isMerchant()) return false;
@@ -4125,13 +4270,13 @@ summary { cursor: pointer; }
 
     weaponForSale(id) {
       const def = WEAPONS[id];
-      return Boolean(def && !def.perk && this.state.arenaWins > def.tier);
+      return isTradableWeapon(def) && !def.perk && this.state.arenaWins > def.tier;
     }
 
     tradeWeapon(id, sell = false) {
       if (!this.atBase() || !Object.hasOwn(WEAPONS, id)) return false;
       const def = WEAPONS[id];
-      if (!Number.isFinite(def.cost)) return false;
+      if (!isTradableWeapon(def)) return false;
       const price = sell ? Math.floor(def.cost / 2) : def.cost;
       if (sell && this.weaponStock(id) < 1) return false;
       if (!sell && (!this.weaponForSale(id) || this.state.gold < price || this.state.weapons[id] >= 9999)) return false;
@@ -4426,13 +4571,15 @@ summary { cursor: pointer; }
           if (dungeon === STAR_CAVE) {
             const [leader] = floor.bossTeam;
             this.openBattle(floor.bossTeam, floor.final ? SPECIES[leader.species].name :
-              'B' + floor.number + 'の守り手 · ' + SPECIES[leader.species].name, 'boss');
+              'B' + floor.number + 'の守り手 · ' + SPECIES[leader.species].name, 'boss', [leader]);
             return true;
           }
           if (dungeon.finalDeep) {
             const boss = FINAL_DEEP_FLOORS[floor.number - 1];
+            const escorts = boss.escorts;
+            const formation = escorts ? [escorts[0], boss, escorts[1]] : [boss];
             if (floor.final) this.run.finalePhase = 1;
-            this.openBattle([boss], boss.title + ' · ' + SPECIES[boss.species].name, 'boss');
+            this.openBattle(formation, boss.title + ' · ' + SPECIES[boss.species].name, 'boss', [boss]);
             return true;
           }
           if (floor.sanctum) {
@@ -4608,13 +4755,14 @@ summary { cursor: pointer; }
       this.openBattle(enemies, name, 'boss');
     }
 
-    openBattle(enemies, name, kind) {
+    openBattle(enemies, name, kind, bosses = enemies) {
       const battle = makeBattle(this.run.team, enemies, name, kind);
       this.battle = battle;
       const dungeon = this.run.kind === 'dungeon' ? this.run.dungeon : null;
       const hpScale = DUNGEON_ENEMY_HP_SCALE[clamp(dungeon?.unlock ?? 0, 0, DUNGEON_ENEMY_HP_SCALE.length - 1)];
       for (const [index, enemy] of battle.enemies.entries()) {
-        const { hp, actions, statMultipliers } = enemies[index];
+        const entry = enemies[index];
+        const { hp, actions, statMultipliers } = entry;
         const size = SPECIES[enemy.species].size;
         const lordScale = kind === 'lord' ? (size === 2 ? 3 : size === 3 ? 5 : 1) : 1;
         if (kind === 'boss') {
@@ -4626,6 +4774,10 @@ summary { cursor: pointer; }
           for (const [stat, factor] of Object.entries(statMultipliers)) {
             enemy.stats[stat] = Math.floor(enemy.stats[stat] * factor);
           }
+        }
+        if (kind === 'boss' && bosses.includes(entry)) {
+          enemy.stats.mp *= 2;
+          enemy.mp = enemy.stats.mp;
         }
         enemy.hp = enemy.stats.hp;
         if (actions) enemy.actionRange = actions;
@@ -4669,10 +4821,26 @@ summary { cursor: pointer; }
       }
     }
 
+    canStartDuel() {
+      return this.atBase() && this.finaleDefeated() && !this.state.awaitingStarter && this.party.length > 0;
+    }
+
+    startDuel(code) {
+      if (!this.canStartDuel()) return false;
+      let rivals;
+      try { rivals = decodeDuelParty(code); }
+      catch (error) { return this.hint(error.message); }
+      const team = this.party.map(mon => unitFrom(mon, 'p' + mon.uid));
+      this.run = { kind: 'duel', team, ended: false };
+      this.battle = makeBattle(team, rivals, '編成対戦', 'duel');
+      logEvent(this.battle, '相手の編成が現れた。', 'note');
+      return true;
+    }
+
     startStreak() {
       if (!this.atBase() || !this.canEndgame()) return false;
       if (!this.party.length) return this.hint('挑戦前に仲間を編成してください。');
-      this.run = { kind: 'streak', wave: 1, wins: 0, team: this.party.map(mon => unitFrom(mon, 'p' + mon.uid)),
+      this.run = { kind: 'streak', wave: 1, wins: 0, pendingItems: {}, team: this.party.map(mon => unitFrom(mon, 'p' + mon.uid)),
         ended: false, penalized: false };
       this.streakWave();
       return true;
@@ -4831,6 +4999,12 @@ summary { cursor: pointer; }
     flee() {
       const { run, battle } = this;
       if (!battle || battle.outcome || run.ended || run.finalePhase) return false;
+      if (run.kind === 'duel') {
+        battle.outcome = 'fled';
+        run.ended = true;
+        run.result = '対戦を棄権した。';
+        return true;
+      }
       if (this.random() >= .5) {
         this.notice = '逃げ切れなかった！';
         logEvent(battle, this.notice, 'note');
@@ -4857,12 +5031,28 @@ summary { cursor: pointer; }
 
     battleRound(orders = {}, fleeing = false) {
       if (!this.battle || this.battle.outcome) return false;
+      if (this.run.kind === 'duel') {
+        this.duelRound(orders);
+        return true;
+      }
       resolveRound(this.battle, this.run.kind === 'dungeon' ? orders : {}, this.random, unit => this.fainted(unit), fleeing);
       if (this.battle.outcome === 'lose') this.defeated();
       else if (this.battle.outcome === 'win') this.victorious();
       else if (this.battle.outcome === 'enemy-fled') this.finishTrainingFight();
       this.saveIronBattle();
       return true;
+    }
+
+    duelRound(orders) {
+      const { run, battle } = this;
+      resolveRound(battle, orders, this.random, () => {});
+      if ((battle.outcome === 'lose' && !alive(battle.enemies).length) || battle.turn > DUEL_TURN_LIMIT) {
+        battle.outcome = 'draw';
+      }
+      if (battle.outcome) {
+        run.ended = true;
+        run.result = { win: '編成対戦に勝利！', lose: '編成対戦で敗退。', draw: '編成対戦は引き分け。' }[battle.outcome];
+      }
     }
 
     loseItemsOnWipe() {
@@ -4972,6 +5162,16 @@ summary { cursor: pointer; }
           this.patchBase(data => { data.best = Math.max(data.best, run.wins); });
         }
         battle.reward.push(run.wins + ' 連勝');
+        const drops = [];
+        if (this.random() < .08) {
+          const eligible = STREAK_ITEM_UNLOCKS.filter(([, firstWin]) => run.wins >= firstWin);
+          drops.push(pick(eligible, this.random)[0]);
+        }
+        if (run.wins % 30 === 0 && this.random() < .10) drops.push('mirror');
+        for (const item of drops) {
+          add(run.pendingItems, item, 1);
+          battle.reward.push('精算時に ' + ITEMS[item].name + ' ×1');
+        }
         if (run.wins % 10 === 0) {
           for (const unit of run.team) {
             if (unit.hp === 0 && this.state.mode === 'iron') continue;
@@ -5086,7 +5286,7 @@ summary { cursor: pointer; }
     }
 
     settleStreak() {
-      const rewards = streakRewards(this.run.wins);
+      const rewards = streakRewards(this.run.wins, this.run.pendingItems);
       this.state.gold = Math.min(Number.MAX_SAFE_INTEGER, this.state.gold + rewards.gold);
       this.battle.reward.push(this.run.wins + ' 連勝', '精算 ' + rewards.gold + ' G');
       const difficulty = ['normal', 'hard', 'iron'].indexOf(this.state.mode);
@@ -5143,7 +5343,8 @@ summary { cursor: pointer; }
     }
   }
 
-  Object.assign(Seimyaku, { Game, streakWeights, streakScale, streakRewards, formatScoutRate, BATTLE_ITEM_LIMIT });
+  Object.assign(Seimyaku, { Game, streakWeights, streakScale, streakRewards, formatScoutRate, BATTLE_ITEM_LIMIT,
+    encodeDuelParty, decodeDuelParty, DUEL_TURN_LIMIT });
 })();
 
 // Native low-resolution pixel rows. Dot = transparent.
@@ -12205,6 +12406,288 @@ Seimyaku.alternateForms = {
 
 // Individually drawn special-fusion portraits on a 46 by 42 pixel canvas.
 Seimyaku.recipePortraits = {
+    34: { // 薄霧のカチリ
+      palette: [null, '#a87663', '#f7dd92', '#6d6b90', '#cc953f', '#3f281f', '#7e4e5a', '#827c9e', '#4a2d38', '#a06f33', '#ecb640', '#684729', '#141317', '#e8c168', '#a59bb4', '#351f2d', '#221620', '#613b45', '#61526a', '#201b27'],
+      rows: [
+        '..............................................',
+        '..............................................',
+        '..............................................',
+        '..............................................',
+        '..............................................',
+        '..............................................',
+        '..............................................',
+        '.............JJ...............................',
+        '.............JEJJ.............................',
+        '.............J77IJ............................',
+        '.............J6E73JJ..........................',
+        '.......JJ....J66E73IJ.........................',
+        '.......JEJ...J667777J.........................',
+        '.......JEEJJJCH6I7773J........................',
+        '.......J6E7777FFHIEE7J........................',
+        '.......JHH7E77EEF8733J......JJJJ..............',
+        '........J6H7E7E77FI33IJ...JJ1DBJ..............',
+        '........JH666E7778F733J..JDD45J..JJJ..........',
+        '........JH666IE77IG33J..JD245J...JD5J.........',
+        '.........J6H66IE778F73JJ4DA9J.....J4J.........',
+        '.........JH66666E73F73GBAA4J......JDJ.........',
+        '..........JH6666H773I3G9AA9J......JD9J........',
+        '...........JG6666IE7F3F4AAJ......JFD9J........',
+        '............JJG88HHF56G599BJJ....JDA9J........',
+        '..............JG12D94D954A9FHJJ..JA49J........',
+        '.............J12222D29BB9AA588GJJAA9J.........',
+        '............J9242D199915BAA914CG4A49J.........',
+        '............JDDAA44AB2B88999AD4B449JJ.........',
+        '...........JD9444DAA54ABHFB9AAA9BBJ...........',
+        '...........JDDBA8855C9A4B597B4A9GJ............',
+        '...........JG9G5FHFF8F4A454EIB4AJ.............',
+        '............JH8FH866HH5995B499B1FJ............',
+        '...........J61HGCH118HH8FG859A9BFHJ...........',
+        '..........J16HFFG168FF6H66GFCGGGH61J..........',
+        '.........JH1FFJC818GJC8CF6GCJJJCF86HJ.........',
+        '.........J18JJ.J6HJJ.JJJJHHJ...JJJ86J.........',
+        '.........JHJ...J6J.......JJJ......J6J.........',
+        '.........JJ....JJJ.......J........JJJ.........',
+        '..............................................',
+        '..............................................',
+        '..............................................',
+        '..............................................',
+      ],
+    },
+    112: { // 鳴砂グランネ
+      palette: [null, '#3b2b46', '#eda646', '#965a3a', '#493a5b', '#ae8163', '#665586', '#ca6f32', '#766086', '#bfa0c0', '#8b74a4', '#341f2e', '#584972', '#5e3231', '#241425', '#604958', '#9f84b4', '#180d1a', '#141b18', '#201b27'],
+      rows: [
+        '..............................................',
+        '..............................................',
+        '......................................JJJ.....',
+        '....................................JJGCJ.....',
+        '....................................J98J......',
+        '..................................JJG66J......',
+        '.................................JC9666J......',
+        '...JJJJ..........J...............JG8666J......',
+        '...JAGAJJ........JJ.............JG66666CJ.....',
+        '....J6AGAJJ......J5J...........JAGCC6666J.....',
+        '....JC6CG98JJ....J37J.........J4G884C666J.....',
+        '....JC6666A98J....J27JJJJ.....JG6886CC664J....',
+        '....JC66666C98J...J373F2BJ....JA6CA66CC6CJ....',
+        '....JC66666C8G8JJ..J22D355JJ.JG8666C66CC4J....',
+        '....JC666664A6CGJ.JH323DH55J.J8C66C1114C4J....',
+        '....JC666644AC4CCJ13D228HC5BJE14C4B4CC416J....',
+        '....JC666C41A664BF22BD28E41EE3B1E1885FEB4CJ...',
+        '....JC66CC44A64E3772B158EBBED5EH4555FB11BBJ...',
+        '....JC66C6CC66EDD1431166HEEE52DHCF771E11EJ....',
+        '....JCC6C6646CHHHE1C4B4CHE4E22DH4CF75111J.....',
+        '....JH66668466C6C11F4FBEH68AB314B525F1B1J.....',
+        '.....J6466846CCC44E15435EAGGAC881554E141J.....',
+        '.....J64CC4C411144E62432BA98AAAAC354BEJ1J.....',
+        '.....J64C4JJJ11444B884D2BAG8CCAG427DEJ.JJ.....',
+        '.....JC41J...JB14BBBH14BC4A17D447F33J.........',
+        '.....JCEJ.....JH4BEBBEB464B327D5B144J.........',
+        '.....JJJ.......JBJJEBBE48872227FEJJ1J.........',
+        '...............JJ..JEE44A322927DJ..JJ.........',
+        '....................J4684F77277J....J.........',
+        '...................JE48CB1D723BJ..............',
+        '...................JDCF4HJED7BBDJ.............',
+        '...................JDFBJJ.JJJJBDJ.............',
+        '...................JDDJ.......JJJ.............',
+        '...................JDJ..........J.............',
+        '...................JJ.........................',
+        '..............................................',
+        '..............................................',
+        '..............................................',
+        '..............................................',
+        '..............................................',
+        '..............................................',
+        '..............................................',
+      ],
+    },
+    136: { // 天窓のコハク
+      palette: [null, '#f1942a', '#e9894f', '#cf9672', '#6c3932', '#d04624', '#932b22', '#f8e2b5', '#651c1d', '#e5771c', '#b63724', '#45111a', '#e8ac7a', '#f5cd85', '#f6bd4b', '#e35423', '#e86025', '#975e4e', '#bf674c', '#201b27'],
+      rows: [
+        '..............................................',
+        '..............................................',
+        '..............................................',
+        '..............................................',
+        '............J...JJ............................',
+        '.............JJ..JJ...........................',
+        '.............JDJ.J9J..........................',
+        '......JJJ...JEEJ..JEJ.........................',
+        '......JD.JJJEEEJ.J1EJ.........................',
+        '......J.6EGEEE9.J1EEJ.........................',
+        '.......J991DE1991DEJ...J......................',
+        '......JF91D7EE91D7E1JJJJ......................',
+        '.....JB911D77EED777E911J......................',
+        '....JAB9E1ED7DECIAIEEEJ.......................',
+        '...J6FA9EEED21D5A62EE9J.......................',
+        '...J55F1GED2F12AA8444J........................',
+        '...JF5FFFEDGFFACH666J.........................',
+        '...JF55FGE2FFC37I73H4J........................',
+        '...JF55F19FGC777D7773J.........JJJ....JJ......',
+        '...J5F5F9GFG777D27CCCHJJJ.....JA56J..J86J.....',
+        '...J8F55FF227DCC11G946999JJ...JCD58J.J6IJ.....',
+        '....J5F5FF2D7C1G9GA8FGGF19AJJJ8C7CABJ863J.....',
+        '....JA5FFF277CGGFA8FFFFFFFG198F377A6A88CCJ....',
+        '....J6A5FA6D7DGA6BFFFFAFFG9G58G7D7I66958HJ....',
+        '.....J68AFIC29GA885FF5555F566BFII8865G99AJ....',
+        '.....JB665GC3A558A5F55FF5AA65A666A55F5GG9AJ...',
+        '......J8AA5ICI6685F5FF5FF5A5GAA5685FGGFFG9J...',
+        '.......JJ8AA6C346FFFFF82FFF656A5655A6GDFFFJ...',
+        '.........JJJJJB65FFFFABB5FFAC7C8AGGF6485FJ....',
+        '..............J5555568BBBFFGC77HADD2A786GJ....',
+        '..............JAA6JJBBBB65G2CC7C3H37CCGF23J...',
+        '.............JAA6J..JBB6FAGG63777C3HH37774J...',
+        '.............JA6J...J68855A8BID77DBBBJJJJJ....',
+        '............JA58J...J634BF58BB6H7B86J.........',
+        '............JGIH4J...JHHBFF6B.J44B556J........',
+        '............JH73CJ...JJJBG23HJ.JJJ62DIJ.......',
+        '.............JJJJJ......J4737J....JJJJJ.......',
+        '.........................JJJJJ................',
+        '..............................................',
+        '..............................................',
+        '..............................................',
+        '..............................................',
+      ],
+    },
+    187: { // 青晶のビビカ
+      palette: [null, '#9f71ae', '#17151b', '#4b305a', '#67465e', '#c296c9', '#3d2743', '#6c497f', '#835742', '#885d96', '#593b6f', '#dca954', '#82656b', '#efc88b', '#2a1930', '#cb9e85', '#f2c457', '#a0775c', '#ba9156', '#201b27'],
+      rows: [
+        '..............................................',
+        '..............................................',
+        '..............................................',
+        '..............................................',
+        '..............................................',
+        '..............................................',
+        '..............................................',
+        '..............................................',
+        '......JJJJ..........................JJJ.......',
+        '.......J11JJ.......................J9J........',
+        '........J151J.....................J51J........',
+        '.........J151J...................J51J.........',
+        '........JE715J..................J559J.........',
+        '.......JA1A915J.................J5993J........',
+        '......JA5936A91JJ.JJ..........JJ593319J.......',
+        '......J593A333917JHEJ......JJJ359A63399J......',
+        '.....J513AA3H837198CJ......J47176773A319J.....',
+        '.....J1AA7A4I3943A6H9J....J147443AFAAAA1J.....',
+        '....J1AA77AGHDFAA3EID7J..J9D8E3B44BIAA3A9J....',
+        '...J99A777IGBCGH53EHGF6J.J5G833CBB8G4AA39J....',
+        '...J17777CGH13HGD3E4DDAAJ6FG83AAGI3CCAAA3AJ...',
+        '...J93J3ACA97A4GIA9E9F6A17FF23HIBC3AA33J67J...',
+        '...JAJ.JJAA1AABIA793E34111C63ABC713A6JJ.JJJ...',
+        '...JJ....JA9AABGC1A77A31116A3ACBA9A3J.........',
+        '.........J9AAA4IGF6317C6176734BI4A1J..........',
+        '.........J7EJ6A4HGI47997193A3BI4EJ7J..........',
+        '.........JJJ.JEA97HGB7398874BH3EJ.JJ..........',
+        '.........J....J3933CHBCHGB3G37AJ..............',
+        '...............J733A4IHBDGI4637J..............',
+        '...............J6J26AHH8BB8EJJJJ..............',
+        '...............JJ.J2EHH3882J..................',
+        '..................J6386EE63J..................',
+        '..................J9AJJJE77J..................',
+        '..................JAJ...JAJ...................',
+        '..................JJJ...JJJ...................',
+        '..............................................',
+        '..............................................',
+        '..............................................',
+        '..............................................',
+        '..............................................',
+        '..............................................',
+        '..............................................',
+      ],
+    },
+    289: { // 熔脈のカチリ
+      palette: [null, '#2e3d53', '#386674', '#b66f42', '#576f7b', '#58969b', '#e6aa5b', '#282332', '#385465', '#211722', '#7aa6b6', '#407198', '#3b8683', '#3d303b', '#834139', '#56474e', '#736061', '#201b27'],
+      rows: [
+        '..............................................',
+        '..............................................',
+        '..............................................',
+        '..............................................',
+        '..............................................',
+        '..............................................',
+        '..............................................',
+        '..............................................',
+        '..............................................',
+        '...........................HHHHH..............',
+        '.........................HHAAA49H.............',
+        '.......................HHAA54HHH..............',
+        '......................HAABB7H....HHHH.........',
+        '.....................HAABBB2H.....HA7H........',
+        '....................H75B5811H.....HDA7H.......',
+        '....................H8B547HH.......HABH.......',
+        '................HHHH98B27H.......HH75B1H......',
+        '.............HHH4A4F98B11H.......H81BB8H......',
+        '...........HHAAAAGEFA4B119HH......H2B21H......',
+        '..........HFD44FE338AC211187H..HH.H2B21H......',
+        '........HH4A4FEE363D555CC2189HH77H7BB87H......',
+        '........H5A5CE663EED85CC24489997792B217H......',
+        '.......H4A55F363EF8521C2CAA529911BB21DH.......',
+        '......H45C2FE66F8555C818A55A418BBBB17H........',
+        '......H22C2E33E455552CC75AA495B82117HH........',
+        '.....H782C8E3EF255C22CC27779955179HH..........',
+        '.....H22CAG33FCC28CC2CCA971998557H............',
+        '.....HC521E632CC22CC554998A87999H.............',
+        '.....H8299D635CC2555819991287979H.............',
+        '......H997D9924448999DFD97179FGD9H............',
+        '.......H9GGD9999D999DGFD79997FFDGDH...........',
+        '.......HGGFD999FGF99DF7GG99HH797FGFH..........',
+        '......H9GF79997GFD99997FGDH..HHHDGGDH.........',
+        '......HDFD9HH9DGF7HHHH9DGH......H7FFH.........',
+        '......HDD9H..HGF7H....H9DGH......H9FH.........',
+        '......H77H...HF7H......H9DH.......H9H.........',
+        '.......HHH...HD9H.......HHH.......HH..........',
+        '.............HHH..............................',
+        '..............................................',
+        '..............................................',
+        '..............................................',
+        '..............................................',
+      ],
+    },
+    352: { // 月翳ビビラス
+      palette: [null, '#221d25', '#dfc6d7', '#7f6a92', '#61726a', '#435345', '#b7a7b6', '#151418', '#967ca2', '#3a4b38', '#a27fbf', '#6f9488', '#353738', '#4b3158', '#5c466a', '#2d322e', '#4d5f51', '#745785', '#8553a1', '#201b27'],
+      rows: [
+        '..............................................',
+        '..............................................',
+        '..............................................',
+        '..............................................',
+        '............JJJJJ.............................',
+        '.........JJJ866HJ................JJJJJJ.......',
+        '........JE8268EJ.................JJCH63J......',
+        '.......JEA2AAEJ....................J34HJ......',
+        '.......J326A3J.....................JB5J.......',
+        '.......JA2AAHJ....................J6GGJ.......',
+        '.......JA2AA3J...................JBBGGJ.......',
+        '.......JA2AA8EJ.............J...J445GGGJ......',
+        '.......J8A2AA3EJJ....JJ....JHJ..J6G9GG4J......',
+        '.......JHAA6AA33CJJ..JEJ...JH3JJBBBG5GG.J.....',
+        '........JH8A666A35CJJD2HJ..JE6CGG4..G5GBJ.....',
+        '.......JF1E883ECC95.CDA2J..JH2IC95995.545J....',
+        '......J1G5CDE5...95.CDA2IJJDAAIF9F1119G..J....',
+        '......J.GG5F999999GF7DAAI54CIAD7951FFFF..J....',
+        '.....JCGGG5171GG9G9711HAD4B4CI11955199CC..J...',
+        '.....J.G.5C9CCGGGFCC111D5BBB4F7195.1999FG.J...',
+        '....J5.49999F5G.599GF7E8GFBBB115FCG1F999C4J...',
+        '....J..995991..9599GG4223D95165G99.CF9999.J...',
+        '....J.99555C5.G955595942284446C9G5G.FFJJF5J...',
+        '...J5.FJJ95C4.9GGGG5CF6662616C59GG9.1J..JCJ...',
+        '...J.CJ..J9F..GGGGGG542628638CGG5GG.J....JJ...',
+        '...J5J...JF9.5G5C..GG51462265GGG7FG.J.........',
+        '...JJ.....J9.51J115GG95GC6295GG5JJ1J..........',
+        '...J......J.G7J.J1FG5C955F59F9GJ..JJJ.........',
+        '..........J.1J...J75F5155CFF9F1J....J.........',
+        '..........JFJ....J7FG5C1JJ7955J...............',
+        '..........JJ......JGGGFJ..JCGGJ...............',
+        '.................JFGG5J...J1G4DJ..............',
+        '................JHH8HJ.....JE8HEJ.............',
+        '...............JJDEACJ.....JJJJJJ.............',
+        '.................JJJJ.........................',
+        '..............................................',
+        '..............................................',
+        '..............................................',
+        '..............................................',
+        '..............................................',
+        '..............................................',
+        '..............................................',
+      ],
+    },
     781: { // 蒼晶竜ヴェルグ
       palette: [null,'#1c1c2a','#27354c','#36506e','#4d7395','#69a5bd','#89cbd7','#c9e8e9','#624d70','#987b9d','#f6df9b','#181520'],
       rows: [
@@ -15139,22 +15622,184 @@ Seimyaku.recipePortraits = {
 
   // Native tier, material, horizontal and vertical offsets, then the indexed pixel rows.
   const plates = {
-    // fox
-    136: [2, "sun", 2, 2, [
-      "..........1.....1", ".........121...121", ".........151...151.1",
-      ".......112521.1252121", "......1215521.1565151", "...1..1515651.15651521.1",
-      "..12112525651.16562521121", "..12512556562126565551521", ".112555655562165555655521",
-      "1212355655551265551156321", "1212365655512551111111321", "1212356655515511565251121",
-      "1212335655513311566666121111", "12122353331233111166662111571", "121223333312111111665651126651",
-      "1221233333111566146636311265671", ".121233333116662335333744663651..1", ".121234333156661333373333333531.111",
-      ".121223433166565333233333333371.1711", "..121233431664661227333313333119C771", "...1212331136335437733337717779119991",
-      "....1122311333333337323327738933772411", ".....112331233333331322277789821377431", "......1123217371723727111189C986733211",
-      "........1111134333122111189C9A98333311", "...........166333331333321899983133321", "..........1564433333333337689833752321",
-      "..........1566632213333335668664361311", "..........1666322733333337166666655471", "..........1661117133313733566225671511",
-      "..........125111333321133375655215311", "...........1111233311133317552211111", "............11727111.13331111727771111",
-      "............1122711.1132211.11117222611", "............1156251.11552611.1111112711", ".............11111...112111......11111",
-      "......................1111",
+    17: [2, "rose", 4, 7, [
+      "...................A", "..................AAA........A", ".....A...........B.A.A......AAA",
+      "..31AAA.........AAACAAA....B.A1A", "..2B3A.A....A....A.A8A.1..AAACAAA", ".1AAACAAA..AAA....AAA.111..A3A8AA",
+      "...A1A8A3.B.A.A.112A11611.13AAAAAA1", "...1AAA11AAACAAA2125236511111AB2A2A111", "..154A5566A1A8A15632163611111AAACAAA661",
+      ".1556666211AAA5516362636136611A5A8A111", "166622211.11A1221563613133651.1AAA1", ".111121..1221155511122213511111.A",
+      ".....1..115521122231131211212111", "........152215551133232312112211", ".........1115555521233322311221",
+      ".........112115131211233211111", ".........111111212313212222511", "........111122232332182332111111",
+      ".......11131222213238983222211111", "......116365121113289C982122123311", "......13212332111389C9A98611222211",
+      "......11223333216668999861112232311", ".....111323233311163898211112331211", "......1132331131222158612111112221",
+      "......1123333222312216322211111211", ".......12323321322232213222111111", ".......1111111322312221123221111",
+      "........111123232211111122222111", "........1122223222111112222222211", ".......1122112311221.112113122121",
+      "........11111111111...1111111111", "............111",
     ]],
+    51: [2, "glacier", 6, 5, [
+      "............1", "...........1C1", "...........1A1",
+      "..........1AA1................1", "..........1A881..............1C1", ".......1.1AA881............11A1",
+      ".....11511AA881...........1AA1", "...1155518AA981.........11AA81", "..15566618AA981111111..1AAA81",
+      "..15664418AA981177771118AA981", ".166645118AA98116566471AA981711", ".166551.18AA88116666618AA9816611",
+      "1566551151111151666661AA98156661", "1536551151515551555518AA881555551", ".15355155555555155556111111756651",
+      ".15355515555551577555666544716661", ".15556551555515122115566722176551", "..1555665551157332321555843445611",
+      "...15555555165515737432898442751", "....15555515656567324489C98322111", ".....111151266666144789C9A98421711",
+      ".....13331442171744442899984275611", "....11444434444444223148983425671", "....12444443344344422234834225611",
+      "...11324444344344444737237171111", "....1374434333242771732125111", ".....1243331211412722333773431",
+      "....114421117271121723732344411", "....174411111111121112171334471", "....13441...1111111111111324431",
+      "...117711....111.1......11127771", "...117111.................1777711", "...111111.................1111111",
+      "....1111...................11111",
+    ]],
+    68: [3, "glacier", 4, 6, [
+      "................1.11", "..............11712211..........1", ".............171474412.........1B1",
+      ".....1......11234443331......11A1", "....1B1.....11327777231.....1AA1", "....17A11...11711112771...11AA71",
+      ".....17A71.111177771117..1AAA71", ".....17A77117B7777CC717117AA971", "......17A777111BB77717471AA971",
+      "......17AA971441777717417AA971", "......177A97154411113741AA9711", ".......17AA9714437123717AA77131",
+      "......117AA771333711344111111311111", ".....174111113332713244343771144411111", ".....1555447113222144371337125551777471",
+      "....174444443712712772551471141155542471", "..111113333337171337855551713175442744371", ".177774113332711233898555231313444BB33331",
+      ".1555424711322112389C98553312133BB28BB31", "1544474437717122289C9A9822.1713B78878821", "13444B4333717122228999873211717887327221",
+      "133BB8BB8371111112289872314711122722711", "13B78878827117333233813231441.1777771", ".18878272271417232337727144331.11111",
+      ".17772227713317722222271333371", "..177777713333177777771333321", "...1111111111131111111333111111",
+      "......115554471111..1721555544711", ".....17544447443771.17154447244371", "......1333322333371..1333332333331",
+      "......1333223333271..133322333221", ".......112222222771...12222222771", ".........122222711....1222222111",
+      "..........111111.......111111",
+    ]],
+    248: [3, "ember", 2, 2, [
+      "..11111", ".1777BB11", ".155B424711...............1",
+      "1544B7443771.............1B1", "13444B433371......1.11...1A1", "133BB8BB8371....1171221117A71",
+      "13BB88788271...1714744121AA71", ".18878272271..11234443331AA771..1", ".1777222771...11327777217AA771.1B1",
+      "..177777711...11711112717AA9711A71", ".17111111371.111177771117AA9711A1", ".17333333371.17B7777CC717AA971A71",
+      "..13333332711117BBB777117AA917971", "..17723332214441777777117AA91971", "...1722227155544111111317AA17A71",
+      "....1777771444443717723711111111", ".....1111133333337144134473337131", ".........133333327144324434377111111",
+      ".........1723332221124437133711444471", "..........172222717227725514715555441", "...........177771123375555517144444331",
+      "............11113123375555523133333371", ".............12241233755555333333331BB11", ".............1722221137555221233331B77471",
+      "............11122222233737321722115B542471", "...........1741111122333723117717544B744371", "...........155173332333132315111344BBB33331",
+      "..........174441723233772714443133BB28BB31", "..........17333177222222713333313B78878821", "...........1333317777777133333217887327221",
+      "..........1111113111111123331111122722711", "........115554471111...1721555541777771", ".......17544447443771..171544472411111",
+      "........1333322333371...1333332333331", "........1333223333271...133322333221", ".........112222222771....12222222771",
+      "...........122222711.....1222222111", "............111111........111111",
+    ]],
+    272: [2, "opal", 2, 4, [
+      "...........1", "..........1A1........................1", ".........18A1.......................161",
+      "....3....18A1......................1651", ".1.131..188A1....................11261", "161131..18A991..................122651",
+      "126511.188A991.................1222651", "1265551188AB91...........1.....122641", "1226451188A91.......11..111...1226551",
+      "122655118A991.....112111611...126551", ".12265118A91..1111212523651111126111", "..1165118A1..1111156321636111111111811",
+      "....1611A91..1255516362636136611888888111", ".....111A1..1111221563613133651AAAAAAAAAA1", "......11131122115551112221351111199B99111",
+      ".......1121155211222311312112121111911", "........11152215551133232312112211.1", ".........111115555521233322311221",
+      "..........1112115131211233211111", "...........111111212313212222511", "..........111122232332132332111111",
+      ".........11131222213238233222211111", "........1163651211132898132122123311", "........13212332111389C9866611222211",
+      "........1122333321689C9A9861112232311", ".......111323233311189998211112331211", "........1132331131222898612111112221",
+      "........1123333222312286322211111211", ".........12323321322232213222111111", ".........1111111322312221123221111",
+      "..........111123232211111122222111", "..........1122223222111112222222211", ".........1122112311221.112113122121",
+      "..........11111111111...1111111111", "..............111",
+    ]],
+    306: [3, "jade", 7, 2, [
+      "..............3.........1", ".............131.......181111", "...........111111...1318888AA1",
+      "..........1A999911.1318AAAA91", "...........1AAC911.11AA99C91.....13", "...........188A991132111191.....132",
+      "............188AA1311....1.....13211", "............18888A111.........13211", ".............1111121..........1311",
+      "........11111117131...........31811", "......11533435561311.........11AAAA1", ".....11633666636321111111....1A9991",
+      "....1533566565613172272271..1311C91", "...17636655775512175734771.1321..1", "...1566667117175577624717133211",
+      "...163665111173332222311132211", "...1636611751343772244213211", "...153467116777774722344211",
+      "...1566636667443443448777171", "...1166636667444444489873331", "....11556657344443489C982331",
+      "...17221773433332489C9A98721", "..174442234443443338999832111", "..1243334244244447228983377271",
+      "..1743344333243227222873272221", ".13444333722744372266222777221", "1743344272667237226734417712211",
+      "1743322766222772227344421733271", "1133337266222277227443221123311", ".11333722666277777127271177771",
+      ".1332572662277777117777111771", "173226662222777771.11111.111", ".12353227711777711...11",
+      ".177622271117772271", "..12323711117733321", ".17444441..112333721",
+      ".12747731...12177771", ".11717771....111111", "..111111",
+    ]],
+    308: [3, "opal", 2, 4, [
+      ".....1",
+      "....1B1..............................1",
+      "....1A711.........1.11..............1B1",
+      "....17A771......11712211...........1A71",
+      "....17A77711....71474412.........1AA71",
+      "....17AA971711.1234443331.......1AAA71",
+      "...1517A79717711327777231......17AA9711",
+      "...1317AA7713711711112771.....117AA91471",
+      "...1331111183711177771117....117AA9714371",
+      "...13B78878827317777CC7171111117AA7713331",
+      "....1887827227311BB77717474141311111BB31",
+      "....177722277121411777174415513B78878821",
+      ".....17777771321437111374441417887327221",
+      "......111111227333717237443733122722711",
+      ".........17777133271413447337331777771",
+      "..........111133222143244337733211111",
+      "............1722271124437133122271",
+      "............11777B7227BB551417771",
+      "...........1711111BB3B55BB5171111",
+      "............12443123B755555231",
+      ".............1224123375555533",
+      ".............172222113755522",
+      "............111222222337373211",
+      "...........17411111223337231471",
+      "...........15517333233313231441",
+      "..........1744417232337727144331",
+      "..........1733317722222271333371",
+      "...........13333177777771333321",
+      "..........11111131111111333111111",
+      "........115554471111..1721555544711",
+      ".......17544447443771.17154447244371",
+      "........1333322333371..1333332333331",
+      "........1333223333271..133322333221",
+      ".........112222222771...12222222771",
+      "...........122222711....1222222111",
+      "............111111.......111111"
+    ]],
+    323: [3, "moon", 2, 1, [
+      "..................8",
+      "...............88898",
+      "..............8BB98",
+      "..............B998",
+      ".............8B98",
+      ".....11111...9998.1.11",
+      "....17777411.99811712211........11111",
+      "....15554247189871474412.......1777471",
+      "...1544474437899834443331....1155542471",
+      "...13444B4333189827777231...175442744371",
+      "...133BB8BB831.8711112771...13444BB33331",
+      "...13B7887882111177771117...133BB28BB31",
+      "....18878272211B7777CC7171..13B78878821",
+      "....177722277117BBB77717471.17887327221",
+      ".....177777713117777771744114122722711",
+      "......111111331411111137444131777771",
+      "......133333271441177237443773311111",
+      "......177233221443714134473373333221",
+      "......172222733333714324434371222271",
+      ".......1777773333271248371331777771",
+      ".......1111123332221289855147111111",
+      "...........17222271389B98551711",
+      "............177771289BCB985231",
+      ".............11111899BBBB9833",
+      ".............1722289BBBB9982",
+      "............111222899BBB998211",
+      "...........17411111899A99831471",
+      "...........15517333289A98231441",
+      "..........1744417232899987144331",
+      "..........1733317722289871333371",
+      "...........13333177777871333321",
+      "..........11111131111111333111111",
+      "........115554471111..1721555544711",
+      ".......17544447443771.17154447244371",
+      "........1333322333371..1333332333331",
+      "........1333223333271..133322333221",
+      ".........112222222771...12222222771",
+      "...........122222711....1222222111",
+      "............111111.......111111"
+    ]],
+    778: [2, "sun", 1, 6, [
+      "........................................1", ".......................................161", "......................A...............1261",
+      ".....................AAA..............1651", "....................B.A.A............12651", "...................AAACAAA..........122651",
+      ".................112A1A8A1..........122651", ".............11112125AAA511111.....1226551", "............1111156321A36111111....1226451",
+      "............125551636263613661.....1226551", "...........1111221563613133651.....126551", "..........1221155511122213511111...126551",
+      ".........115521122231131211212111.122651", ".........152215551133232312112211.12651", "..........1115555521233322311221..1261",
+      "......1...112115131211233211111...1651", "....11811.111111112313212222511...161", ".11188888111121181332132332111111131",
+      "188BBBB88811118A81323323322221111321", "188BBBBBB8888AAA81322331321221231311", ".18B9BBBBBBAACCA8136322266611221321",
+      ".188B99BBBBACAAA81666236161112132111", ".1889BB99BBAAAAA88163366211111321111", ".188B99BBBBAAAAA8812156612111131121",
+      "..18BBB99BBAAAAA8812216322211321211", "..18888BBBBAAA88881232213222121111", "..18888888BA888811312221123221111",
+      "...111888888888132211111122222111", "......1188888113222111112222222211", "........1118112311221.112113122121",
+      ".........11111111111...1111111111", ".............111",
+    ]],
+    // fox
     391: [3, "moon", 2, 3, [
       "...........1", "..........121.......................1", "........11151......................161",
       ".......1212521....................151", "....1.11515651...................1751", "...12112525651...................151",
@@ -15171,33 +15816,6 @@ Seimyaku.recipePortraits = {
       ".................111......11111",
     ]],
     // seed
-    17: [2, "rose", 4, 7, [
-      "...................A", "..................AAA........A", ".....A...........B.A.A......AAA",
-      "..31AAA.........AAACAAA....B.A1A", "..2B3A.A....A....A.A8A.1..AAACAAA", ".1AAACAAA..AAA....AAA.111..A3A8AA",
-      "...A1A8A3.B.A.A.112A11611.13AAAAAA1", "...1AAA11AAACAAA2125236511111AB2A2A111", "..154A5566A1A8A15632163611111AAACAAA661",
-      ".1556666211AAA5516362636136611A5A8A111", "166622211.11A1221563613133651.1AAA1", ".111121..1221155511122213511111.A",
-      ".....1..115521122231131211212111", "........152215551133232312112211", ".........1115555521233322311221",
-      ".........112115131211233211111", ".........111111212313212222511", "........111122232332182332111111",
-      ".......11131222213238983222211111", "......116365121113289C982122123311", "......13212332111389C9A98611222211",
-      "......11223333216668999861112232311", ".....111323233311163898211112331211", "......1132331131222158612111112221",
-      "......1123333222312216322211111211", ".......12323321322232213222111111", ".......1111111322312221123221111",
-      "........111123232211111122222111", "........1122223222111112222222211", ".......1122112311221.112113122121",
-      "........11111111111...1111111111", "............111",
-    ]],
-    272: [2, "opal", 2, 4, [
-      "...........1", "..........1A1........................1", ".........18A1.......................161",
-      "....3....18A1......................1651", ".1.131..188A1....................11261", "161131..18A991..................122651",
-      "126511.188A991.................1222651", "1265551188AB91...........1.....122641", "1226451188A91.......11..111...1226551",
-      "122655118A991.....112111611...126551", ".12265118A91..1111212523651111126111", "..1165118A1..1111156321636111111111811",
-      "....1611A91..1255516362636136611888888111", ".....111A1..1111221563613133651AAAAAAAAAA1", "......11131122115551112221351111199B99111",
-      ".......1121155211222311312112121111911", "........11152215551133232312112211.1", ".........111115555521233322311221",
-      "..........1112115131211233211111", "...........111111212313212222511", "..........111122232332132332111111",
-      ".........11131222213238233222211111", "........1163651211132898132122123311", "........13212332111389C9866611222211",
-      "........1122333321689C9A9861112232311", ".......111323233311189998211112331211", "........1132331131222898612111112221",
-      "........1123333222312286322211111211", ".........12323321322232213222111111", ".........1111111322312221123221111",
-      "..........111123232211111122222111", "..........1122223222111112222222211", ".........1122112311221.112113122121",
-      "..........11111111111...1111111111", "..............111",
-    ]],
     407: [3, "sun", 2, 3, [
       ".....1", "....1611..........1", "....126511.......161...................1",
       "....1226551.1....16511...........11111161", ".....122641161...126451.........12222661", ".....12226516511.126551....1...122266551",
@@ -15227,19 +15845,6 @@ Seimyaku.recipePortraits = {
       "1152333333232289998333111231333311", ".122323333311228983113211132231321", ".111222322212535822222221112222311",
       "..1122233315366651215563511112211", "...12222321536665111556332112221", "...1111121332333111121232211111",
       "..122212233223232111222333231", "..111112221122222111111112111", "...11111111.111111..11111111",
-    ]],
-    778: [2, "sun", 1, 6, [
-      "........................................1", ".......................................161", "......................A...............1261",
-      ".....................AAA..............1651", "....................B.A.A............12651", "...................AAACAAA..........122651",
-      ".................112A1A8A1..........122651", ".............11112125AAA511111.....1226551", "............1111156321A36111111....1226451",
-      "............125551636263613661.....1226551", "...........1111221563613133651.....126551", "..........1221155511122213511111...126551",
-      ".........115521122231131211212111.122651", ".........152215551133232312112211.12651", "..........1115555521233322311221..1261",
-      "......1...112115131211233211111...1651", "....11811.111111112313212222511...161", ".11188888111121181332132332111111131",
-      "188BBBB88811118A81323323322221111321", "188BBBBBB8888AAA81322331321221231311", ".18B9BBBBBBAACCA8136322266611221321",
-      ".188B99BBBBACAAA81666236161112132111", ".1889BB99BBAAAAA88163366211111321111", ".188B99BBBBAAAAA8812156612111131121",
-      "..18BBB99BBAAAAA8812216322211321211", "..18888BBBBAAA88881232213222121111", "..18888888BA888811312221123221111",
-      "...111888888888132211111122222111", "......1188888113222111112222222211", "........1118112311221.112113122121",
-      ".........11111111111...1111111111", ".............111",
     ]],
     // bird
     78: [2, "glacier", 2, 3, [
@@ -15288,35 +15893,6 @@ Seimyaku.recipePortraits = {
       ".......13A1", ".......1A1", "........1",
     ]],
     // beetle
-    34: [2, "moon", 3, 2, [
-      "......1", ".....1A1", ".....12A1",
-      ".....12A91", "......12A91", "......12A9911",
-      ".1....122A9991", "1A11..1222A9991", ".1A9111222A99991",
-      ".12A9991122A99991", "..12AA99911199B91..........11", "..1222A9999919991.......111111",
-      "...1222A99B9919991....11274511..11", "...12222A999919991...11735111..1311", "....12222A99991991..13433211....1411",
-      "....122222A9991991.114333211....1351", ".....122222A999199113333111....11531", ".....1222222A991991233311......114311",
-      "......1122222A991915333111...1..13311", "........112222A9191123321...111.13311", "..........111211111152211...111113311",
-      "............177533355231111..1332331", "..........177377431753313511.1233211", ".........17347732171523212211133211",
-      ".........17377331271123317431233511", "........17343333133315223333322211", "........1733344311433111133331111",
-      ".......173435111215435557213341", ".......124111151611344225755571", ".......1115525622611111152422111",
-      "........11111166125621221134356511", "........112115611165111111111152611", "........121116511161111111111111211",
-      ".......1121116111121.1111..111.1111", ".......15111111.1111..1111.111..151", "......11111151..1111...11...1...1111",
-      ".......11.1111..111..............11", "...........11....1",
-    ]],
-    289: [3, "ember", 6, 4, [
-      "...................................1", "..................................1B1", ".............................1...1A51",
-      "............................171.1AA1", "............................141.1A51", "...........................14411AA51",
-      "...........................1411AA51", "..........................11411A551", "..............11..........14411A51",
-      "............11511........114411551", "...........13431....111..144111551", "..........144451...11241114411151",
-      ".........1344BB1..117411114421151", ".........188B8811113441.111121151", "......111588B33444544411113111151",
-      ".....112338B44433254433534512111", "....15448BBB354467432334531211131", "...148889888444577745115321211141",
-      "..154889C984444444712333511211241", "..13489C9A984454445774443351114451", ".1248B8999843333314474133551127451",
-      "1148B83898333335124435474232474351", "154181338533333111445344244444441", "121152132244355254131544444743331",
-      ".1113355133115431325132344343331", ".1144355152544743145255253333311", ".154431431214744432142211233511",
-      ".13321444413311134114646553351", ".141134443141244151524411244331", ".1121412531524444155511153316611",
-      ".1621144211154446151111113164441", ".12211462111164421111111131666411", ".15515461111114411111111111112411",
-      "..111141...111541...111...1111211", ".....111......111..........1..11", "......1........1",
-    ]],
     544: [3, "glacier", 5, 2, [
       ".................1", ".........1......1B1", "........1B1.....1A1",
       "........1A81...1AA1", "........1AA81..1AA81", "........18A81..1AA81....1",
@@ -15406,20 +15982,6 @@ Seimyaku.recipePortraits = {
       "........115566265211111.1232272521", ".........11111111111.....11111111", "..........1.1..1..............1",
     ]],
     // ram
-    51: [2, "glacier", 6, 5, [
-      "............1", "...........1C1", "...........1A1",
-      "..........1AA1................1", "..........1A881..............1C1", ".......1.1AA881............11A1",
-      ".....11511AA881...........1AA1", "...1155518AA981.........11AA81", "..15566618AA981111111..1AAA81",
-      "..15664418AA981177771118AA981", ".166645118AA98116566471AA981711", ".166551.18AA88116666618AA9816611",
-      "1566551151111151666661AA98156661", "1536551151515551555518AA881555551", ".15355155555555155556111111756651",
-      ".15355515555551577555666544716661", ".15556551555515122115566722176551", "..1555665551157332321555843445611",
-      "...15555555165515737432898442751", "....15555515656567324489C98322111", ".....111151266666144789C9A98421711",
-      ".....13331442171744442899984275611", "....11444434444444223148983425671", "....12444443344344422234834225611",
-      "...11324444344344444737237171111", "....1374434333242771732125111", ".....1243331211412722333773431",
-      "....114421117271121723732344411", "....174411111111121112171334471", "....13441...1111111111111324431",
-      "...117711....111.1......11127771", "...117111.................1777711", "...111111.................1111111",
-      "....1111...................11111",
-    ]],
     171: [3, "sun", 6, 3, [
       ".....................1", "....................1C1", "...................161",
       "..................1761", ".......1..........161", ".....1151111.....1661",
@@ -15434,21 +15996,6 @@ Seimyaku.recipePortraits = {
       "...173226662222777771.111899981", "....12353227711777711...11898", "....177622271117772271.....8",
       ".....12323711117733321", "....17444441..112333721", "....12747731...12177771",
       "....11717771....111111", ".....111111",
-    ]],
-    306: [3, "jade", 7, 2, [
-      "..............3.........1", ".............131.......181111", "...........111111...1318888AA1",
-      "..........1A999911.1318AAAA91", "...........1AAC911.11AA99C91.....13", "...........188A991132111191.....132",
-      "............188AA1311....1.....13211", "............18888A111.........13211", ".............1111121..........1311",
-      "........11111117131...........31811", "......11533435561311.........11AAAA1", ".....11633666636321111111....1A9991",
-      "....1533566565613172272271..1311C91", "...17636655775512175734771.1321..1", "...1566667117175577624717133211",
-      "...163665111173332222311132211", "...1636611751343772244213211", "...153467116777774722344211",
-      "...1566636667443443448777171", "...1166636667444444489873331", "....11556657344443489C982331",
-      "...17221773433332489C9A98721", "..174442234443443338999832111", "..1243334244244447228983377271",
-      "..1743344333243227222873272221", ".13444333722744372266222777221", "1743344272667237226734417712211",
-      "1743322766222772227344421733271", "1133337266222277227443221123311", ".11333722666277777127271177771",
-      ".1332572662277777117777111771", "173226662222777771.11111.111", ".12353227711777711...11",
-      ".177622271117772271", "..12323711117733321", ".17444441..112333721",
-      ".12747731...12177771", ".11717771....111111", "..111111",
     ]],
     321: [2, "sun", 3, 2, [
       "..............................1", ".............................1C1", "............................1A81",
@@ -15479,47 +16026,6 @@ Seimyaku.recipePortraits = {
       "...........1...151189C9A9811.....1", "................1.15899981", "..................1218981",
       "..................12118", "..................111", "...................1",
     ]],
-    112: [2, "sun", 1, 2, [
-      "......................................1", ".....................................141", "....................................1431",
-      "....................................431", "...................................4331", "..................................1433",
-      "..................................4333", ".................................43333", "................................6333333",
-      "..............1................42233333", ".1...........1C11..............44223333", "1441........111A1111..........4342323331",
-      "133444......111A21421.........4342422333", ".1333144.....111A21241.1.....43333242233", ".133333146....112A1511111...1433332322331",
-      "..333333224...111AA1244211..4333331111111", "..3333332444..1212A2113461.11333311343213", "..33333224314.1221AA2124321111111242221111",
-      "..3333322433112561292124121121115426521121", "..333322243312566129211111161114256311..1", "..333322231125235129211.111611121256311",
-      "..133223233111122129211.1166511132226311", "..13322323311312231292111316211133663221", "..1323232333321123129212144221232262211",
-      "..132322222222122612921434443244236311", "..132311222222135212A2144482444226631", "..1331..11111113212111234898124262651",
-      "..121........1211113562389C98723222511", "...1........121..15323489C9A9872111121", ".............1...15123428999811..1121",
-      "..................1.15221898111...111", "....................15311181.......1", "....................12111.1",
-      "....................1211", "....................111", ".....................1",
-    ]],
-    187: [2, "glacier", 1, 4, [
-      ".....1", "....141", "....1A41............................1",
-      ".....1A4...........................141", ".....13A4.........................14A1", "......31A4........................141.1",
-      "......1C141......................14311C1", ".....A1A214......................4A31A21", ".....A12A1111...................4A3A1A1",
-      "....A3A1A2122111...............14A31A21", "...13AA12A21234211.1...........62212A1", "...A3A212921332241111.........11111A21A",
-      "..13222129213565144211.......1134129213A", ".13A212129212365213461.11..11242212921233", ".322..112A212226522432111111542651921..123",
-      "121....111122256222412112111425612921...121", ".1......11125652222111116111212512A21....1", ".........12566563241.1116111132221111",
-      "........125235352441.1166511133663221", ".......11111226334411131621232262211", "........11.122362124214422144236311",
-      "...........11236221443444324226631", "...........12262622144412444262651", "...........135255232344351223222511",
-      "..........1132126662347732772111121", "..........1211113523427711311..1121", "..........121..15323423731111...111",
-      "...........1...1511522125211.....1", "................1.15311111", "..................12111.1",
-      "..................1211", "..................111", "...................1",
-    ]],
-    352: [3, "moon", 1, 2, [
-      "..........8", "........8898...........................1", ".....888BB8...........................141",
-      "....89BB998..........................1431", "...89B9998...........................431", "..89B9998...........................4331",
-      ".89B9998...........................1433", ".89B9998..........................14333", ".89B9998..........................433333",
-      ".89B9998.11......................6333333", ".89999998111111.................43223333", "..899A99822332211...1...........442223333",
-      "..899999988211232111111........4344222333", "...899999998882133211621......43334232333", "....888999999982133115611....1133333232331",
-      ".....33889888822233312661...11213111112233", "....3332183333311321116561..161112332112231", "....332113331222321111665211651132121111233",
-      "...1323132222223121.156633125212322211..1231", "...3321122222223131.11563232521123321....121", "..13231112223231232122123353311222131.....1",
-      "..322321123333222232147333444113122211", ".133112211333222221347773121323212211", ".321..111133322322223477331132222321",
-      "121.....1233223332221777444171222311", ".1......1233233332217437734341232311", "........133233323332114777371333321",
-      "........133232113332223747732332211", ".......11332111.1322121411322321111", ".......12311....122122222122221..1",
-      ".......1311......1112122111221", ".......121.......11221111.1131", ".......121......112331.1..1131",
-      "........1.......1113121....121", ".................11211......1", "...................1",
-    ]],
     442: [3, "sun", 1, 4, [
       "............1", "...........1C1...................1", ".1.........1621.................1C1.......1",
       "141...1....1261.................161......141", "1341.1C1....1621...............1621.....1431", ".1341.161...1661...............161.....1431",
@@ -15549,20 +16055,6 @@ Seimyaku.recipePortraits = {
       "..............1A1.......1A1", "...............1.........1",
     ]],
     // golem
-    68: [3, "glacier", 4, 6, [
-      "................1.11", "..............11712211..........1", ".............171474412.........1B1",
-      ".....1......11234443331......11A1", "....1B1.....11327777231.....1AA1", "....17A11...11711112771...11AA71",
-      ".....17A71.111177771117..1AAA71", ".....17A77117B7777CC717117AA971", "......17A777111BB77717471AA971",
-      "......17AA971441777717417AA971", "......177A97154411113741AA9711", ".......17AA9714437123717AA77131",
-      "......117AA771333711344111111311111", ".....174111113332713244343771144411111", ".....1555447113222144371337125551777471",
-      "....174444443712712772551471141155542471", "..111113333337171337855551713175442744371", ".177774113332711233898555231313444BB33331",
-      ".1555424711322112389C98553312133BB28BB31", "1544474437717122289C9A9822.1713B78878821", "13444B4333717122228999873211717887327221",
-      "133BB8BB8371111112289872314711122722711", "13B78878827117333233813231441.1777771", ".18878272271417232337727144331.11111",
-      ".17772227713317722222271333371", "..177777713333177777771333321", "...1111111111131111111333111111",
-      "......115554471111..1721555544711", ".....17544447443771.17154447244371", "......1333322333371..1333332333331",
-      "......1333223333271..133322333221", ".......112222222771...12222222771", ".........122222711....1222222111",
-      "..........111111.......111111",
-    ]],
     203: [3, "sun", 2, 5, [
       "..............................1", ".........1........1.11.......151", "........151.....11712211....1441",
       "........1471...171474412....1471", "........17471.11234443331..14471", "........17477111327777231.174471",
@@ -15576,100 +16068,6 @@ Seimyaku.recipePortraits = {
       "........1111113321111111333111111", "......115554471111....1721555544711", ".....17544447443771...17154447244371",
       "......1333322333371....1333332333331", "......1333223333271....133322333221", ".......112222222771.....12222222771",
       ".........122222711......1222222111", "..........111111.........111111",
-    ]],
-    248: [3, "ember", 2, 2, [
-      "..11111", ".1777BB11", ".155B424711...............1",
-      "1544B7443771.............1B1", "13444B433371......1.11...1A1", "133BB8BB8371....1171221117A71",
-      "13BB88788271...1714744121AA71", ".18878272271..11234443331AA771..1", ".1777222771...11327777217AA771.1B1",
-      "..177777711...11711112717AA9711A71", ".17111111371.111177771117AA9711A1", ".17333333371.17B7777CC717AA971A71",
-      "..13333332711117BBB777117AA917971", "..17723332214441777777117AA91971", "...1722227155544111111317AA17A71",
-      "....1777771444443717723711111111", ".....1111133333337144134473337131", ".........133333327144324434377111111",
-      ".........1723332221124437133711444471", "..........172222717227725514715555441", "...........177771123375555517144444331",
-      "............11113123375555523133333371", ".............12241233755555333333331BB11", ".............1722221137555221233331B77471",
-      "............11122222233737321722115B542471", "...........1741111122333723117717544B744371", "...........155173332333132315111344BBB33331",
-      "..........174441723233772714443133BB28BB31", "..........17333177222222713333313B78878821", "...........1333317777777133333217887327221",
-      "..........1111113111111123331111122722711", "........115554471111...1721555541777771", ".......17544447443771..171544472411111",
-      "........1333322333371...1333332333331", "........1333223333271...133322333221", ".........112222222771....12222222771",
-      "...........122222711.....1222222111", "............111111........111111",
-    ]],
-    308: [3, "opal", 2, 4, [
-      ".....1",
-      "....1B1..............................1",
-      "....1A711.........1.11..............1B1",
-      "....17A771......11712211...........1A71",
-      "....17A77711....71474412.........1AA71",
-      "....17AA971711.1234443331.......1AAA71",
-      "...1517A79717711327777231......17AA9711",
-      "...1317AA7713711711112771.....117AA91471",
-      "...1331111183711177771117....117AA9714371",
-      "...13B78878827317777CC7171111117AA7713331",
-      "....1887827227311BB77717474141311111BB31",
-      "....177722277121411777174415513B78878821",
-      ".....17777771321437111374441417887327221",
-      "......111111227333717237443733122722711",
-      ".........17777133271413447337331777771",
-      "..........111133222143244337733211111",
-      "............1722271124437133122271",
-      "............11777B7227BB551417771",
-      "...........1711111BB3B55BB5171111",
-      "............12443123B755555231",
-      ".............1224123375555533",
-      ".............172222113755522",
-      "............111222222337373211",
-      "...........17411111223337231471",
-      "...........15517333233313231441",
-      "..........1744417232337727144331",
-      "..........1733317722222271333371",
-      "...........13333177777771333321",
-      "..........11111131111111333111111",
-      "........115554471111..1721555544711",
-      ".......17544447443771.17154447244371",
-      "........1333322333371..1333332333331",
-      "........1333223333271..133322333221",
-      ".........112222222771...12222222771",
-      "...........122222711....1222222111",
-      "............111111.......111111"
-    ]],
-    323: [3, "moon", 2, 1, [
-      "..................8",
-      "...............88898",
-      "..............8BB98",
-      "..............B998",
-      ".............8B98",
-      ".....11111...9998.1.11",
-      "....17777411.99811712211........11111",
-      "....15554247189871474412.......1777471",
-      "...1544474437899834443331....1155542471",
-      "...13444B4333189827777231...175442744371",
-      "...133BB8BB831.8711112771...13444BB33331",
-      "...13B7887882111177771117...133BB28BB31",
-      "....18878272211B7777CC7171..13B78878821",
-      "....177722277117BBB77717471.17887327221",
-      ".....177777713117777771744114122722711",
-      "......111111331411111137444131777771",
-      "......133333271441177237443773311111",
-      "......177233221443714134473373333221",
-      "......172222733333714324434371222271",
-      ".......1777773333271248371331777771",
-      ".......1111123332221289855147111111",
-      "...........17222271389B98551711",
-      "............177771289BCB985231",
-      ".............11111899BBBB9833",
-      ".............1722289BBBB9982",
-      "............111222899BBB998211",
-      "...........17411111899A99831471",
-      "...........15517333289A98231441",
-      "..........1744417232899987144331",
-      "..........1733317722289871333371",
-      "...........13333177777871333321",
-      "..........11111131111111333111111",
-      "........115554471111..1721555544711",
-      ".......17544447443771.17154447244371",
-      "........1333322333371..1333332333331",
-      "........1333223333271..133322333221",
-      ".........112222222771...12222222771",
-      "...........122222711....1222222111",
-      "............111111.......111111"
     ]],
     473: [3, "sun", 2, 4, [
       ".................................1", "................................151", "..................1.11.........1331",
@@ -19224,7 +19622,7 @@ Object.assign(Seimyaku.lateRankSprites, {
 
   function musicScene(game) {
     // Keep the arena score playing between bouts and on the final result screen.
-    if (game?.run?.kind === 'arena') return 'arena';
+    if (['arena', 'duel'].includes(game?.run?.kind)) return 'arena';
     if (game?.battle && !game.battle.outcome) {
       if (Seimyaku.isAmaterasuDuel(game.run, game.battle)) return 'amaterasu';
       const { run, battle } = game;
@@ -19463,6 +19861,60 @@ Object.assign(Seimyaku.lateRankSprites, {
     training: { sym: '◎', name: TRAINING.name }, 'true-training': { sym: '◎', name: TRUE_TRAINING.name },
     forge: { sym: '⚒', name: '星明の鍛冶場' }, 'star-cave': { sym: '✧', name: STAR_CAVE.name } };
   const itemSymbol = item => `<span class="item-symbol is-${ITEMS[item].kind}" aria-hidden="true">${ITEMS[item].icon}</span>`;
+  const WEAPON_ICON_ART = {
+    copperBlade: 'iVBORw0KGgoAAAANSUhEUgAAACgAAAAoBAMAAAB+0KVeAAAAJFBMVEVMaXEfICudTDb1nmv6163aeUu3XkBxNi42JS9OLzDcyJ+ag3OAM3kOAAAAAXRSTlMAQObYZgAAAAlwSFlzAAAD6AAAA+gBtXtSawAAAPVJREFUKM+t0rFqw0AMANDTH5zOlA6ZIqhN1wrHP6BA6ebhoGscErompXgugQzdkv5w5S45KRlz40MnCUkh3POhvugMUN5e41WgyLtDmIkse48/Iq1DzSjL7FBNNrewdogVC9WD7RPXimQQNJBpoFUZCAfmFxoaNO18TljPDT4wd0R0yQgY/zMSzWPxF/GXF4rfF0SeAvcaiGVhxc5YgMwfVaufT2XfecOVLT3VeeTuTLRz81m3SUu73aS217acNV/ZWcBjs/cIaTump9zbZW8bxEQ7h6PisxlaxeMpgr0hYF6hP7QJ4xWey9EWE463DvWuhx/+AOlDL0j2Rq56AAAAAElFTkSuQmCC',
+    swiftKnife: 'iVBORw0KGgoAAAANSUhEUgAAACgAAAAoBAMAAAB+0KVeAAAAKlBMVEVMaXEfICvn4u15eZJlYn4ynp/FwNCXlq0ec3waYWwxrq0lJzjw6vBHQ1YPWqf5AAAAAXRSTlMAQObYZgAAAAlwSFlzAAAD6AAAA+gBtXtSawAAAPlJREFUKM+tkjFuwkAQRb038McGIlFliKBGi4CWeC/gAgm5IyB3FCAk1xRIbElJmcINnZUifXIO7pJJ5511hZhii6f/Z7R/JgieWgAaGHlQAcPK0+2pkErkRBrSzGwEwX6o3wR/9cgz97WGDxMduqNbPCaBC7tEiXSzcJDI2TGRMY6Q/xzTxhino7q/RnSQkAZfb4Kx/WNrjJgS4H0dj+cStvJIClXbTlYyXbWw3/lKpltaTATE7Xz0dotyKaFCtrQiMl5sZnFlZZ2DZgwvvaoOO3wASK9ZWW8aTYsQi7Q6pXV7sWP4iZfUTThA7xYqEfv/E/rH2ggfrD+mATFvwLUZeAAAAABJRU5ErkJggg==',
+    barkDagger: 'iVBORw0KGgoAAAANSUhEUgAAACgAAAAoBAMAAAB+0KVeAAAALVBMVEVMaXEfICvOjU71vnZ4qhWTWDivbkRagheNwBxqOjIpPClSaSBBVSD1xYQyKC0fk1kqAAAAAXRSTlMAQObYZgAAAAlwSFlzAAAD6AAAA+gBtXtSawAAAUFJREFUKM+t0rtqAkEUBuCdN/Ank2gkCE6IffagnYVwwBDTrLDClgoupBwIKMRyIVaBECxS+ghCyjSBPEF6q7xIzoqXmbVMptr9+GfOXE4Q/OsAUDqiE7p2cBMQXNcPqHKUHH0fUIHlu/ZDZBy8mJcUiCh0EPP5Cm2i1sjHTwm2W30HKxkvpUpzkKaHfeouS+l22Ddmi3IK3c2DJGa2QXCGGV5DSsWGWywzW4vLkGKznx1UWRQUNuM4jrDbj+ZeD9TMg/UdqirbqaDJ0b3EL7spvQ9uVNtEVhw4N6yqS20X8WDo3jp0pq0EfXyaPn/IwvCeZvaeAZ1S4b30Q6d2V8D0vsI3t0VM5PxLD3E2fsGqUOa8kaA88TpD4XScQE+8yWrUeAOYfTSNCIofC3gVBYr9ZlOLWNCvnf/jCIPjNv3j+AUBTEYLGQLKowAAAABJRU5ErkJggg==',
+    stormKnife: 'iVBORw0KGgoAAAANSUhEUgAAACgAAAAoBAMAAAB+0KVeAAAAJFBMVEVMaXEfICvSkjT3w2T96r+udSgjJng1O65jSDN0VzkqJTEyKy8Q1df6AAAAAXRSTlMAQObYZgAAAAlwSFlzAAAD6AAAA+gBtXtSawAAANhJREFUKM+tki0SwjAQhZsb9CUTKDi2ZQZwsBXoTi6A6AEwPQLVDCdgUEiwKDSXI3Vkt5LIb/J+spss++8BRph/K2ZGIHDbSDnmzAepnfuaILUuNI9cwCoEUo62olG4UNVt2SxUyQHm4i2OA1Ge9ikudSNgcb8N7JoEuTqWJDE3PCvJABOjV/h1xGULy2GdXCx46ylaJtVnzL6M8JxYfspdo3Mst0vkag9tK6CZntxeXew7T2JqZtJ3ENCgPx0hFgGOzAhLx50MGSAplllaaYiXVsd0/PfffwG8jiNfqR/6hAAAAABJRU5ErkJggg==',
+    arcBrand: 'iVBORw0KGgoAAAANSUhEUgAAACgAAAAoBAMAAAB+0KVeAAAALVBMVEVMaXEfICsvMKpgY+r39PKRlvWZjKvg0+bAssxGTbQjJ3p+gL40M2YnJTldXIrcDx6mAAAAAXRSTlMAQObYZgAAAAlwSFlzAAAD6AAAA+gBtXtSawAAARhJREFUKM+tkj1Ow0AQhXdu4DEicaJQeOQCQccmEIkuWokiFSh7ACO0SYsTZWsHJH5K3wDfgQNwBA7BPTKm2rFTZspP8+a93RmljlnIFUkE+GftfQd+W5tKiKfW2gcJASfWGurCzbwFUU8WhiSEgb6iWQviyQE40JrojigMz410bkxHTZmpBISRnr6agtXhR+ixWVREX5FwuXnMKmnDsCCGaaBWMXFls1RMHDbQhBD65fC/MbAG9CXL66cwI/S9H9G2FsEhcX7pP2oRBxCX6+mneExjvnq5bUOFye6y5I2L5cTXzr3n8gogJudWJbY2dsFj355D82THYaDnfkPoiyZ0Lxer9dufqMklbJzLVQfiGR461Oioh6/2dfg745qAr1gAAAAASUVORK5CYII=',
+    twilightKnife: 'iVBORw0KGgoAAAANSUhEUgAAACgAAAAoBAMAAAB+0KVeAAAAKlBMVEVMaXEfICvu3fDHQM/DpMp1HIWFIpUqJzqggKpAHk9eTmyfPKqsf7f06POvEMswAAAAAXRSTlMAQObYZgAAAAlwSFlzAAAD6AAAA+gBtXtSawAAAPBJREFUKM+tkjGOwjAQReMb5JuAIFR8IVHRxBuarSylQJTsGlHQgEJFlYILrKChpUKi2kNwgD3CnghTJY5dMuXT/D8z9o+itxbiAExDUAZhSC8nPkQQ/gbgIPOhGGTah0MfCqiPthz4UpkPlSodOYCOUjM6F9kupfINEXmwZNwYGwsrzg1rS4EpcDW2mlDSTjFmtStqS9DC3Jglq9pSkqPb0RzIqp6cFD9j9kpSo7l4Sn0vNNwl07/R98mFovtYt/vsNXucCvd5RPfTtKFAZwYkLsT/Y4so0Y6l5BmvtdxQcAHvr/vzSyAVVSBUAnhv8J8iWSkOhgu8EAAAAABJRU5ErkJggg==',
+    micaKnife: 'iVBORw0KGgoAAAANSUhEUgAAACgAAAAoBAMAAAB+0KVeAAAALVBMVEVMaXEfICvd0fqsk/VYR3cwJUDDr/aposWLg6WTMa1lU4V6c5hZHnHp4PmCLpn0BtzuAAAAAXRSTlMAQObYZgAAAAlwSFlzAAAD6AAAA+gBtXtSawAAAQ9JREFUKM+tkrFKA0EQhu/eYGfZXROCzayIjYFlgv3BbiNYHCSQ1pzYRwKxsUhS+AxCEIR0drZicb2NL+IzuOkyc5bZbj/+4Z/5Z4riqA8AJCpB41tHV2svYdZhgC7zQXE4+EBsJMxCpFrxZjIkAgbtxM2QrrhQnzv0dM+gwcbl6lpA0j5DNqC5sJr45GX+3gFsbpnwGvwItA/Me4cUsCFWbXae3IxGHN40e/PA4ReRmzPvbA3W1qY67LyHEOMkxurQ++TpJ6ZxjCx0mF6mNE4VT8is5ykCjxJ+B0u5cOi/ts8rsRvb37afCyWELy30OCxPh1tQwqV8OPtWhYTLR2myz/d9VXTPz8J/d6qOe/h/RhAxxTxwQQcAAAAASUVORK5CYII=',
+    starSword: 'iVBORw0KGgoAAAANSUhEUgAAACgAAAAoBAMAAAB+0KVeAAAALVBMVEVMaXEfICsaYm7e8PCasr352IkclJrRkTU+vbssKDX0+fU3anRfTTiQYC6LlWB3d3hZAAAAAXRSTlMAQObYZgAAAAlwSFlzAAAD6AAAA+gBtXtSawAAASFJREFUKM+t0jFLw1AQAOC8f/DOhIqDg2cJSrdckeCmvkWcKhxdnNISQjcHeZNLAiVrdRLHgHSti7OD+EuKf8OXqbnXjr0tH5d3995dEOwxoA3PVEhEW/hKNPRQHV1uI1CC2PfwYAeqsMGqlKgiSmLyMaTPSSp/V22ZJkPTRbghPJ1j38PhoMpwettBCAknHyJRQdQk8bJEs9AbfIsoK9LMJXaQXGnK0VzpTj+GcDbHqTgRDMYz1+PdBoHh+qy6EKXhx2GxzMSJwDx6KdKyL9BaZq5Ls+peBg65HqP3FHDM9Z8ro+VwGNfvg5V83p61TyNvC1Tvy9oH8BLzE/hl/hZzyBEU2GcxHL4/167ZR4ljaFEeadtvAC3XagG7NlUHe41/sNJDVKFKdWcAAAAASUVORK5CYII=',
+    voidGreatsword: 'iVBORw0KGgoAAAANSUhEUgAAACgAAAAoBAMAAAB+0KVeAAAAJFBMVEVMaXEfICs9Jkase7HkOEidcaZwSXcvITluJD+JITphQWnFMUQvrbZ3AAAAAXRSTlMAQObYZgAAAAlwSFlzAAAD6AAAA+gBtXtSawAAAQpJREFUKM+t0rFOwzAQBmD7Dfw7alOx+UAKUqdyhL3IA2upAjNDM3RLGPoKWZHo0BEqHgCmSrwcx+Zz1nrzJ99/l9jGnHNZAGP6qsMYjyPEmhvKsWAKPkP7eoMuR3AF9Bptsaq6HemRUCw8ygB9kGPELjideBvDiTqFF/y+RO+RIo6fUXqTU4m1j2/wCcpHrx8pPmCWVNtNc0d0FeN3Um2ZBUlGSnHC9CMa0sTSB9yLwSis6PekEAwf5iBKW1/yyl8vy3RGY59aZqaeFMp1xb0EZn9yctgDFm6M2S3OhnbznFcfBky5UQgMcGhfNPIAI6jaFLXsbasjp9uP/2Gd7rOVQ9blD9Cd9eGbP9TnMmXp7/56AAAAAElFTkSuQmCC',
+    stardustGreatsword: 'iVBORw0KGgoAAAANSUhEUgAAACgAAAAoBAMAAAB+0KVeAAAALVBMVEVMaXEfICseLG/64bnw6/NZWX15ep2uo5ejpL3RzN3KvZwmJjmNhIUpOadKSF/0pvdrAAAAAXRSTlMAQObYZgAAAAlwSFlzAAAD6AAAA+gBtXtSawAAARZJREFUKM+tkrFKA0EQhrNvcIPBQzRC/iOHhc3doEHBJmyKK+/kFNIZ1CaVXrGNldXVEuxj8AHyDHaW9haCD+Jet7Nrp1N+/LPfMjO93j+WIlsB01qXPvzWuvAh6bZtPUjXE+DAg7vLKoCqP8HYh9tLzPheQtUvsOZcQtIATpF+ucGdp1EOpFckgo+HHSwjqWbOR4tI/BGY5bbbC8K23zgvqn2NxMpvSQSnSOYddEdbzBNmoaYN2VQiLBRnv8C3jCrYqS0c9dZ4TdU5cOGqY9MwHwu1bae9k+cXpJtILue1XtWlt3A6qldEMqg+Lx8a/zIGH0N650zeygCkYiOSqjkbhpCNdXgeZUzUfVa647sovNTgTP9aP43RO1QUhs4oAAAAAElFTkSuQmCC',
+    guardianBlade: 'iVBORw0KGgoAAAANSUhEUgAAACgAAAAoBAMAAAB+0KVeAAAALVBMVEVMaXEfICvt6PCQjKH4xVTUkzd7do61eC1CWzRdeELt6vJzWT5ST14pJjRJLyx8aQD6AAAAAXRSTlMAQObYZgAAAAlwSFlzAAAD6AAAA+gBtXtSawAAAQlJREFUKM+tkjFOQzEMhpMb2KVPTwUmV+rA9nioE0skR5SBoVKibkjoSd2RipjZ2hvA2htUDFyEC3AT3IJUJ3ljvfnTH/t3bGNOGohYMqIC2rM+SDTGntctlmxZwMstdTnELU3aJoV2QJNCaK9EmEGLNBYhHHM4tJ7qiv9QhA0c2z6AwWvxqIQ4dGAGe49PRkMUP8t2qloPPbvzg0dIIWUebcXB0c1nIrQcgmt9dwt6FPaBedE1Cazi6v5jjqiXZmuBmwzKWqvZRiow6y9C//oSJebaE/JzHQM/JsL1F34HH50Wjt7fsL5b7ZR5i6M1mrS1eJ/9wB5mAyX5H4yxYMZe7KDvTk979+YXvaAzpSrBZCgAAAAASUVORK5CYII=',
+    amanoMikoto: 'iVBORw0KGgoAAAANSUhEUgAAACgAAAAoCAYAAACM/rhtAAAACXBIWXMAAAPoAAAD6AG1e1JrAAABhUlEQVRYw+2YsUoDQRCG8yZRCDZCxICxDQgpre3yBHZi7xPY6gtY2wm2Nj6ATeo0+gZaJX6H/2Wc5ECLnRvlFpa721uYj3/n39m7Xq9rXSvf+jv7S3pauPfni7yAwH28PeUElHopAS1cOkDBWfVSAv4J9VIBNsGlANwGl0Y9C+fV2z0cL9PCta6ehXu9P8sL93J7Wh7uN/myATe/KQ/30xOHhyteLWxAH8AHtXMfryYxpWxb3dQ4S2efN+C+3heDI+dw39358RrSBJWqFo65lWNLwwnQBxaUcgy1UJZ317PRtzkhWwlBCColuTIG3ORgr97juAdW78PglFPA0TV2ORjWytIBFljYJqxgUhBQnhcn06p7qFYqhA8u9ehSVHmHMZR/5G8orDUGHUMwZpffHgpCPyUJ9HA0rmGkJvcyhjVRuFHINwBZVrvccq91c2guNsHZ7acVkyjBm+C8ecLPcipTcmuq79bqEPBZurQJp/yo9tUh3T8Ttg5VjbR/nVL/VOzaf2orDHnTIOPcLIwAAAAASUVORK5CYII=',
+    ironSpear: 'iVBORw0KGgoAAAANSUhEUgAAACgAAAAoBAMAAAB+0KVeAAAAJFBMVEVMaXEfICuVjpj08fPW0tibYj2qbUNMSVJpX2c+LC1eQjKxqa8E811OAAAAAXRSTlMAQObYZgAAAAlwSFlzAAAD6AAAA+gBtXtSawAAALFJREFUKM+tkq0OAjEQhFuF7bb82W5wuGsTNF2BPnEhPMCdwB2CoEGgIeEVeE7QnZVX+WVmZ7JdY6Z9lpDRfI8spAjWnEttt5IyuxpmKRGgZI5QRwpAog1zlWMf2wPXOf+J8fasIPk0Ut0yXO4QbcLOI1wVclDy/AZmFi1ukgbU2W+LcDa8UHg9Ke5uNEq0IuxJEyr/rwjXjTLRNyi0H0bhsldWJp3SUY4KZNKu1E189z9iZRdAyLi5HAAAAABJRU5ErkJggg==',
+    cometSpear: 'iVBORw0KGgoAAAANSUhEUgAAACgAAAAoBAMAAAB+0KVeAAAAKlBMVEVMaXEfICuOyflcldLAu8JLea9di707Wn+spq9saXUnJjQkLEaf3P9RTlwOCzrdAAAAAXRSTlMAQObYZgAAAAlwSFlzAAAD6AAAA+gBtXtSawAAAOBJREFUKM+tkiGSAjEQRZMb9A8UtTWOTg0g1mSygKYYAQIxRTEe/CrE+r3BOq6AXLgBJyO46UlLIl/+T/+uH2PeeyxIYRPK2afP4KjygaQKcByDUBU/eDDPIYR3Dsx9d1GV3HcbOyjZR+EGyE3bGLtuMMOd/F5Ax2kIL9Bd0rI/NK78J5Hbp+S/bdUdY92Y7HV95iBgk0YdESWEKdILsREpyW4Au5SL03CXLprejjVeIXpwm1djhiulw1rpUBN+1Eqvl7/czN+K0Idc+HXOoZsBmfDmlYxVVGBUfyS9+d8/ATGyHL92Xi9dAAAAAElFTkSuQmCC',
+    basaltLance: 'iVBORw0KGgoAAAANSUhEUgAAACgAAAAoBAMAAAB+0KVeAAAAG1BMVEVMaXEfICtPND9iPkn1hQyBSTY2KjavWSXedhZ0jYU9AAAAAXRSTlMAQObYZgAAAAlwSFlzAAAD6AAAA+gBtXtSawAAALJJREFUKM/FkjESgkAMRdkb7A9gn6WxlawXWNYZW0Q8AI21jCfw5NKSbK0p3yQ/mf9TVT8o5y1DrSD8xlYFiSGRtZyIDNDwKe+wh4Drcgp7SRJI7pWk64aYk4YUc1CdwHKc+MBKUu5XdqymuxQeXp2J2GPRbtB2IynoZiavfauTh7GyYesvJtPmMI82mPNQiKbhQoS3AmxH2Fznwuq2sHq92GEX2d5Dn5ddTScUfgrVv+oLlS0VrR0X42IAAAAASUVORK5CYII=',
+    riverSpear: 'iVBORw0KGgoAAAANSUhEUgAAACgAAAAoBAMAAAB+0KVeAAAAJFBMVEVMaXEfICtFxtPAt773/epyZm8TfMtUqds4g5AyW2UtLTde6/pZ4zO4AAAAAXRSTlMAQObYZgAAAAlwSFlzAAAD6AAAA+gBtXtSawAAALdJREFUKM+tkrEKAjEMhts3aFoPoU7tIDrWCMJt6m1O9fAJCvcAHpzObreJr6IPqHOSQdCMH18T8jdK/bc0GM78VoDrxCC4TeLscAX2Flc9hdDEeU9bTnZNyQxehpLpnGroMNNdqq7UZI6rsUW6pHshsMX9eeRr21MLLIoIUxaGDWZG4UdUEAi0S6M0FW+BB/6Iwi8IorKSGCUxSCJw0SdBbO7C9eyFyJ78pvRxIXTEUYLmuyv9rd4AcxgPzB8G3QAAAABJRU5ErkJggg==',
+    yewSpear: 'iVBORw0KGgoAAAANSUhEUgAAACgAAAAoBAMAAAB+0KVeAAAAJFBMVEVMaXEfICv95b/KpoSTqypvhSSnwTF9XktTYSkvMSz67MdgKzPDr6OoAAAAAXRSTlMAQObYZgAAAAlwSFlzAAAD6AAAA+gBtXtSawAAAMxJREFUKM+tkjEOwjAMReMbxG2IVLG5Q+ckAzNSQF0r0QMgVeyl4gAVAokRcQQGrknW2tnA45P9bX9bqf8GYoYVjiNAT0/OKk+NZrAgIscgJFiLPuApaNHa17xaIVEQAyXJt5DE80ZKwtlNApbkcAGhn2HiijDs8IN8G9OHSyd9bKqWZ+JrPPBMOwyxFX1uMXbLarBdwAdXtKUzUQx01ebE4WqrzFFJWHEv1vdZ8R1tjNLcPR8xCVKL0nAaMz9F4oTpA0YtYcAMzLDf4gtJJB3P9t9+8AAAAABJRU5ErkJggg==',
+    flameGlaive: 'iVBORw0KGgoAAAANSUhEUgAAACgAAAAoBAMAAAB+0KVeAAAAKlBMVEVMaXEfICuDZHP0gRdZQEnvsFC9JjP+4YF8S0WKVSm8gzxlGysxIy6xWjPS+3BzAAAAAXRSTlMAQObYZgAAAAlwSFlzAAAD6AAAA+gBtXtSawAAAPtJREFUKM+tkjFrAkEQhWckP2AneqdHIniLRdpjsM+FC9hYBJQDuzSHYGUh16S7JimP+wV2Em1s7IPg78peObONha/8eMy8ebsA95O1gGQk67SwIWUcgYPJLdDRiBM9M4Muf6jtDxleJhu52mavyIuNzAgWBrwgCTuAFW+NcjrjRMD2HKo438kzLQyZy1oGinvM+ZfqI22YSdZBNONENYT5j8cA+6Vu0ikqax8G70ujGS3TXw/2Dyf9ZIAv9OlNHMR08ozfhlYa9sbmSUOcxhCeVczHscHi/CeNbymG6yvJs/fOuC4EjPIasCAJgzm5H/is4LENg7pzuK/+Aa+HKsshib07AAAAAElFTkSuQmCC',
+    solarHalberd: 'iVBORw0KGgoAAAANSUhEUgAAACgAAAAoBAMAAAB+0KVeAAAAKlBMVEVMaXEfICv923zlpEy4fTibZjbgNz5xRSr95IVFNDGiKjl5WTwwKTJrJTRzCqZzAAAAAXRSTlMAQObYZgAAAAlwSFlzAAAD6AAAA+gBtXtSawAAAQtJREFUKM+tkrFOwzAQhn0TA4vPThuVTrkkUqVOtlvBmpiBtakq5g506NpK3SuxE4kXYOE9IvECLDwP6cSZeOyNn37//+k/C3G1ARmBqgX8J0OpDBoRYPCojOoh94CnnChHod64dHI2p3eJasVhUlY6rZDmQbZZHybVlPI/U9jYVnuHM0sMWjosiZpFzSE2XUr55pHDi2fql0dnA3h735ye1+6cBdv7cpV4RxlfaTTLMPE2gKiLSqaeCt6IqtsvOe2FQfirRKlt0XFLvZACasr4a3jpi9QOg47H20tY0LCA3fBo8LMd3vEuJtx9DIXjfUT4+T1kNzGhikSrIiJ8KCPQdTEY+ZaAUlx3fgHp9igzxm/YEAAAAABJRU5ErkJggg==',
+    abyssHarpoon: 'iVBORw0KGgoAAAANSUhEUgAAACgAAAAoBAMAAAB+0KVeAAAAJFBMVEVMaXEfICuF7+zNurMZhpwna3s3rr5QztEmLzrR/vqlk49SSU91E/W8AAAAAXRSTlMAQObYZgAAAAlwSFlzAAAD6AAAA+gBtXtSawAAANFJREFUKM+tkjEKwkAQRXcQrXcSE20dFLWUJSJaRZIDbPACxlhYRgRrO29gYSl4AS9o2t2fTqd8/Pn/77BK/XGYWXuIWKRW7LKByExT7cBIRFIVjDzD4qJJPEhn28hHXpBoClpgX4S9liXLdOsWpTiXCRcOpChfFpbvLjw9MqsV+7Bh3ivjcmzhQnGWpQiTHfuMohRuqahCRwpW6Ng99NAxTPboeLQtwhR0amhuGP1ao7BjNpgSmgVum5bt6INCfmMfmj9xma5VC8wYPyrhbX+cL4UeG/Jz4LTLAAAAAElFTkSuQmCC',
+    songBow: 'iVBORw0KGgoAAAANSUhEUgAAACgAAAAoBAMAAAB+0KVeAAAAIVBMVEVMaXEfICvZz8zy7vG5s7efmaFvaHJaVl+Ff4cwLDj7+fp0CaNpAAAAAXRSTlMAQObYZgAAAAlwSFlzAAAD6AAAA+gBtXtSawAAARlJREFUKM+tkj1PwzAQhn0T651DEB3rxE3E1l4jEFtoU7VjKBJdq/IhxiIWRlAl5qjiDyAkJH4lDpPP7Qa3+dFj33snK/WfBUR74PZrl0LMXQGovQoCAhkzI+oMa99LTDquKRqWnniZTDcJD/IH8qFdcH53/1z6T75Xq6JxvXxIfHrToAKNnjjnQenOIALx58fMQV90k1hboxQdXdyunSgHB0utiCF0YleuURdO3AoRHlcZKt0XO4v57EWB8YNHHH9XTlyK4JxvKoTUf1H33rK4CVrr1+uMCIwIHtnf1rXIHfVGU1QXckKanFC4CgXHCcqdtYUGD4JVKIJ0OQ4Y9DvFUxl+n2JeHa1DeM4TCtvA4dWeP0k73h/rB7BbKA46uEMmAAAAAElFTkSuQmCC',
+    reedBow: 'iVBORw0KGgoAAAANSUhEUgAAACgAAAAoBAMAAAB+0KVeAAAAJ1BMVEVMaXEfICvLsk776cKQdzHbzZ20mDpkTjB9b1+zn384NjQtKCb988oVjcMvAAAAAXRSTlMAQObYZgAAAAlwSFlzAAAD6AAAA+gBtXtSawAAAPVJREFUKM+tkjFuwzAMRckbiJbtBM1kQcigTIKGomMcoFmyCB7azA3g2UcweoIiR+gJesNK6CKa3tK/8eGToKgP8K9CohVojhJSv4CUVBni0ypje2MVYybLTiWkYGxqb2Jp1OGWTPhejqRTOJOC7VvZ3X5cf1KtSyP2XfIBRrbi30M026fe5xKfS9iEYy61L41NiHliYN1D+Mr+mcHwklbBT36L4Zo8O89u9pTPgHfFYGsngG3k160cpYnzAh4UkOfdUHeKvzBrc1C4NAI6pb347D3dlYB252UCxm9p1GOUmbo4Ydy8uknA1nQyfu1tJZJrMX1Iv9/CHWl0Dw5wAAAAAElFTkSuQmCC',
+    sparrowBow: 'iVBORw0KGgoAAAANSUhEUgAAACgAAAAoBAMAAAB+0KVeAAAAKlBMVEVMaXEfICvnqE796MaucjRrRzHnwZe9nHwzLTiIaFRSo/n769FQfbIqS4r+p2pvAAAAAXRSTlMAQObYZgAAAAlwSFlzAAAD6AAAA+gBtXtSawAAAQlJREFUKM+tkrFOw0AMhs9vcL6Q0CKWWhdRxshSCONB+gBt2oDUKcoCYxTxAEzMlLdA7Aw8BW/EjbHL2Bs/ff/ZvrMxpz2A/7DZ4lhDWmiCNZGMz4hyIm+FeBfhbvdqlbhqf/h7CuFAecvMhZGw5fL5EeWV+dhz+SLrbK77EjGT8GwZ0GadLO6DNcCDaN35dYSV1dCYRD3R5RYNfEgRPtGaeSHFi68oJVJE/xvLyBHRUVAiOKrrEPuZiumG/HYNzTQN8bnbwcIo0rR66AeTdKJM6se+gCdUE0Y4H9SPXY03hWoc0qbntFN74e5vGaVo8LCvWK+Vo6Z6UyKQz951GupwjsfrZ/G0e/8Hpt0qyHUh/e4AAAAASUVORK5CYII=',
+    briarBow: 'iVBORw0KGgoAAAANSUhEUgAAACgAAAAoBAMAAAB+0KVeAAAAKlBMVEVMaXEfICvC3Uifti55iyRGTSFYaCf77bjHr0Ptx5MqLip8bl+1ooxNPUA/kt6IAAAAAXRSTlMAQObYZgAAAAlwSFlzAAAD6AAAA+gBtXtSawAAASZJREFUKM+tkrFOw0AMhs9vcD5Kr5Spdto9ucDAFhq6NxHsqdoH6CMgQGLt1KULZWBmQow8Qt+IO3WIr1lrRYruk+3/t++UOl8Ahk+GP8ENotMSNlpBNhpSKksXHk5zNAIicoPYXxkq2ryKs6J2zpFrlS6IVzURsWtaIazL+4zzcnb9Jw19Uo4+riJICfpC2AmbsOcm/K0c6JLGM5+Da1Gre/yYedf2IPJSwx/LQuFGdOxzlSIg2G+5sdtpGA5+RKKhh5egbYUMUPn0Hra5lR4RB6/+bDfxLQze/DKtjiEXsfEAHc8VniYuRloN1zEkD2EbySjD1VjjTsew3CcHOeHxIg2nccdjg68OQ5P/nkJozOS589aS7K4LKZl3WkKvwO5bRVRnjX+7pS+bfdxESgAAAABJRU5ErkJggg==',
+    thunderBow: 'iVBORw0KGgoAAAANSUhEUgAAACgAAAAoBAMAAAB+0KVeAAAAKlBMVEVMaXEfICv+2nw/k+/hlzyoaSz46bxbQyk3KzIlZb+eknUpP2vEz46Co70SmZHAAAAAAXRSTlMAQObYZgAAAAlwSFlzAAAD6AAAA+gBtXtSawAAARVJREFUKM+tkr9Ow0AMxs9vYKdJRLvFyhH+TJwnkBgaijqnouqcCYmtUgfWDO1eVUisHeAFOjIV8QQ8ETfGd4z1+NPn7+zzZ8wJC4hiNuIrioXrusRIO3xjJSXvB4O7xz4k30gkv10PQs0FHeTbdj1hwswibFc9CDxZzMRV1JKa2op0lO/VMFTefiF8YgDfyYyOmmXWu+VqcnjiMRpo1c4w+Vh6Yd+RCljPm0CYFCk3pB3TuuLK/8YG9Yp2i+ZMdc/K6e7GgHoG+Fpki+oZD+cigkpowGYP90d60bChg9tvWn1DhF3ZnIdXBLnI2wDh0I2fA2FGA7dYBs0JObsKHZPLn9coQVk5jcNGNcWhghT/iyqak9Yfey0tDw2UIcIAAAAASUVORK5CYII=',
+    ashStaff: 'iVBORw0KGgoAAAANSUhEUgAAACgAAAAoBAMAAAB+0KVeAAAAJFBMVEVMaXEfICvjyrKhgXH88+64pceIa2G9oIvJutJZSkouLTd1ZZCWDFxpAAAAAXRSTlMAQObYZgAAAAlwSFlzAAAD6AAAA+gBtXtSawAAANNJREFUKM+t0rEKAjEMANDLHzS13OFtpuDhWAqCq/bA1eEmJ0H8AUVcBQVX3W508jetm2m6acZH0jZpiuKfgUoabDNogkJM8ZBBCAHDkxOacA1tghMTunA7cySzjIisOGJ76VbfeeUI9GnddopjoS2u+IM+mRaR91keUY+RZgzhVTfee14OFVnvXYK6cZg2Hq/p7+mAhhSL0wE9LIqxAzmJSE5+jrbyd5D2AoHsRiRqciiLp8KKmvrMiQuRCNXcCqxoJ6/R5OV7Bt6pHGYWVW7fb/EGhy0eaA9IsSUAAAAASUVORK5CYII=',
+    quartzStaff: 'iVBORw0KGgoAAAANSUhEUgAAACgAAAAoBAMAAAB+0KVeAAAAJFBMVEVMaXEfICuVfbfSyeTw5e66pc12Z5b28faYjbZTSXIpKDZaVGW0Lu6WAAAAAXRSTlMAQObYZgAAAAlwSFlzAAAD6AAAA+gBtXtSawAAAORJREFUKM+t0jsLwjAQB/BmcHLJkSo+pl6loGNTddY+BDeVLG4R8Qv4AjcFRXEVdHX0WypuyXXTjD8uuT+Xc5x/HgBOjA12FCvJkKKb9CwEB7bpyET24iJaW1hPQUTYMtH9oraaLKeTEAEMLIVejFL2zEZjjP1ovTdR+X0/UZ6FDdXG5tPMXvYVojYiMTdbIDbNmLVkkGkrkAPVewxkupOH4mRogT7ayLsb+8EPzlOCTFwUKRQyKJBC2fFyCjX9RRF6ZAVAIiksrmaaXK7dNOnC5HXEKV5y8BDk7N/5RBeV0fH8dt40gCRi9WazpQAAAABJRU5ErkJggg==',
+    beaconWand: 'iVBORw0KGgoAAAANSUhEUgAAACgAAAAoBAMAAAB+0KVeAAAAKlBMVEVMaXEfICvwyWbLnEb+8r9zr6wxXWRlRiysgj4qKDJ+YDM9bHKFd11knptg13YMAAAAAXRSTlMAQObYZgAAAAlwSFlzAAAD6AAAA+gBtXtSawAAAPdJREFUKM+tkjFuwkAQRT1tqvkbO1CEIsYSyJ1ZS0TpwiJu4DRUbtwjCvfQhBIQF6Ci5QjU5AK5TdaiWe+kiESmfNr/52v+BsH/DQD2GYWT2If0fNSj0qO00+hmHlQGDA+SegUJmGyY+vAs9YZtKG/7U2kt/EXRNyNPFy1K0RyxHdeAUFQN1C24tbBT166cHicVWOXmxX24n144CHPz3rJcDSQ8PIyZ1Mi4QXtFiYCWa/0JN6S9JLVz9oqqkaGzcAqJPm4nV5nTWON4q86B862sNjrLar+upYTJDEJNJ/3Lx0glRKKFmmLzJtXxMJNrdMZ/g/JX3Ds/Jp8m1AnaWOAAAAAASUVORK5CYII=',
+    moonStaff: 'iVBORw0KGgoAAAANSUhEUgAAACgAAAAoBAMAAAB+0KVeAAAAKlBMVEVMaXEfICu8t8jt7OxukTaZk6jC2FWWtDtvpJ01Y2g9QTQrLTZZajj09PJWoNT8AAAAAXRSTlMAQObYZgAAAAlwSFlzAAAD6AAAA+gBtXtSawAAAP9JREFUKM+tkrFKxEAQhnfeIP/FQAxYOJIHMEMeYGFRuO4O8gA2sRYkQa499AI2wdJKsbIL+Ahi5UO5WGh258rb8mNm/v+fHWMO9wAkMaMTkfMYpiJVGZVCpFT9qdRjPJJE6slouNLazAoCGlK7D3ZYc+OF5p6o3WTcrBJK57BzGZ/VKOQPEnDksGDxof7hV+uhl+ISZgav7PGwYD6dTSycs7sx2ife3MUwfb8g8Fm83z+7vr+JUj5O7rK3IWyvb5efyyAn5b398KbCwm709m20ozsYRDB/GH+zBoW7LdRl0OD07+Qa0lM9qm56rVSzSatGw2ytpU3G2HeqiTno+wGJjzFp4UfcYAAAAABJRU5ErkJggg==',
+    flowingStaff: 'iVBORw0KGgoAAAANSUhEUgAAACgAAAAoBAMAAAB+0KVeAAAAKlBMVEVMaXEfICsxb7jS6PlaoNyWyu0oWZrrxWjFjD6Cg350VTbn+P4iKTIqRzI2fwmWAAAAAXRSTlMAQObYZgAAAAlwSFlzAAAD6AAAA+gBtXtSawAAAOtJREFUKM+t0jFywjAQBVDpBvuNgtOieNyQhuz4AHg0LuggI3pTcIAUEZRUuUGukPS5Sg6EoJK0FBRs+Wb/ylpZqYcVACpIg5lL1cxC9cT7zZw7ysIdUFnmZYLTcXvBlwwnb2NsrxpeJvnKkrq2Okq/MR6/QI6xnv462LYp0Hs4ewv7V8ov7tfGDbPskovIrrcpGseAcf0MKdp3oGn3yEfGFfUj8sWFD+xssU2EI6oCdfg+kJYI0ijSPwHlO2qz+iLxuK4VjcoM0vQtrD9HMVE9H04iPHW/Ev8Hma6PezmxDid1zzGXf4vUQ+sMKekoV+oNWL8AAAAASUVORK5CYII=',
+    frostRod: 'iVBORw0KGgoAAAANSUhEUgAAACgAAAAoBAMAAAB+0KVeAAAAKlBMVEVMaXEfICvc5/i1vtyKwO5mpN7y+P2hns0pJzdUVXOEebFwcYBrZJWTkKxEVOLaAAAAAXRSTlMAQObYZgAAAAlwSFlzAAAD6AAAA+gBtXtSawAAAOdJREFUKM+t0jsKwkAQBuDsDTK7IopY5DcqaJWsmAsEPMFC6iAWdmLho9POMnoCW7HRG4iF1zKlu5NC0Ck/ZnZ2mPG8f4Ygv8JyhkS9kYtCIU8ZjmdThq0ZQ/IleqmD9aLE0EVIhAa+9RtZojGPzzw5VLpMNGQhVISuyawnSSOCyezRhUYA89iR/U0VdDOJmz2PwnnfiZyBVCfG2q4WkH29JBcHV1rGdrW44yza2sEtIrahRnJasI0dk0PBMF45nUuTfVbsyfmG7bt5GRBLbOHJULTxYtiIq9pgxW+tNim875AqLvWXeAO1/iglq8WqIwAAAABJRU5ErkJggg==',
+    duskScepter: 'iVBORw0KGgoAAAANSUhEUgAAACgAAAAoBAMAAAB+0KVeAAAAKlBMVEVMaXEfICulcMDhs09qQIndvOX77Le2jj5rSEU/LU14bFigjKhOQSzwv60hiWiyAAAAAXRSTlMAQObYZgAAAAlwSFlzAAAD6AAAA+gBtXtSawAAANdJREFUKM+tkr0KwjAUhZM3yEltKzgZWxCcSvyZIxXs3jxBpbhKh76Bzi46uwpuDq6+mV2T20HQO36cc+8hJ4z9cQDKeJ31QJ1RK15vT3W/YTQWZB9CAvXGWgX3PofsYBppVyyVnaWlB6FSlRsIxw5bJrm7M6pCmyvvfKDDsoNepOvCwFeyeA4fclx0BkxcWD+KJuNuyqDem/jAnZQMxwoQ/mtuNamCy2lLIFRBhevkTBobKEPLlYmh1cqcCqOdEQQOK8qgTgTy5dP0wBV186b9EvZ+1V/mA/J5Ie56GVosAAAAAElFTkSuQmCC',
+    auroraStaff: 'iVBORw0KGgoAAAANSUhEUgAAACgAAAAoBAMAAAB+0KVeAAAALVBMVEVMaXEfICuP1cHmnrr40eHK8+LwxWFOdG1Tqpl3VWewfzwtKi/e9+9yWjRyk1OjHI0vAAAAAXRSTlMAQObYZgAAAAlwSFlzAAAD6AAAA+gBtXtSawAAAS1JREFUKM+t0rFOwzAQBmDfAyDlT5pCxZSTIjp0sczSEcVPECnqwtIBI1Vi8NQ5E5GYKniBLog1Ek/AxNClAy/BU2A6pHaTsbfl0/l8zp0Q5wvCEGYDlmb9s0g5OsGLn8WOgZDHD9U9Z2bpEYB4tstL9pDedAGelY31jidaK+Rf06b1Eke6UGnVTGuvfdLaNfTdcD2HhzKivAHXSnZF6VYKemwR19fqiIkCTBvR0kMBtRnvY9fsp5fpPseIoZQOETGPtD4ipZWLklv3ro1vzJzJiZp3iYc0zibSFekqVou1C5tI729Qaf8vSlSANxa/29fjJQdc11cv0LoIRgHbWIcyGA8un0G6DVcBHzaiu3COZFYQdDJyGBP1VsM8vQ/gat/fK7ON+rgaQAGIs8YfNkhBTRJ0MC4AAAAASUVORK5CYII=',
+    rayWand: 'iVBORw0KGgoAAAANSUhEUgAAACgAAAAoBAMAAAB+0KVeAAAAKlBMVEVMaXEfICuxwTB8jif77JGDYUbtxj3RrYHZ4WFvdCkwNitMUSrEoERhRjdZqyDZAAAAAXRSTlMAQObYZgAAAAlwSFlzAAAD6AAAA+gBtXtSawAAAPNJREFUKM+t0i1zAjEQBuDkH/Ae0GMAw0ZVHjFUVJFhqEScwSEaVXtz/gZxltZRhaIWw+CZ6Uwlgv/TgCK7EiKf2Y9ks0o97GigwQ0/U9ox1aN6SsQQy5qIsliTugpoNlE2XQ9H69zYWnubr83SXTXCp4n3PmjUCf7Dvf/6GDX6F/yLI9FyCwBRYKfauwV7UM9VZrJG/PKE6PloM4mWocLQoJmBTS5dsdbhPihnYupIC4768Lad8/9JavMKHhiG+yX+LODngCNevm3Ga4bWVtQs8w1fDt0uZzxXp8VZ7lBZnASmAcUGtnNRUaluLrMVH+Pd5x+9GzMPOIQWLwAAAABJRU5ErkJggg==',
+    reedScepter: 'iVBORw0KGgoAAAANSUhEUgAAACgAAAAoBAMAAAB+0KVeAAAAKlBMVEVMaXEfICur04Zbll387t3UuqPuzrKukH+NcmRZUVFUglUvLTV1pmo5XkPwwB9JAAAAAXRSTlMAQObYZgAAAAlwSFlzAAAD6AAAA+gBtXtSawAAANlJREFUKM+t0qEOwjAQBuDtDe62smRBcbOYcq/QJbMTMD3RkGkSNosgCBSKYMGB4hEIj8HLMBztTa7yy+X6965BMOIJESUizWQhDWBE9BKFV8q0ewX8CtlFwh4zHwkjYgYPdZTxR+Kbvewx63aH3ovwppu+6xydBjht4gURgRNUXTbMrP8xqZO+I7tXKXPoEO8PcLGw4M8Tt1YMODTr5QBW0lT+FJaaEnxMz6uTWI4yR7nbianlas1eIppS5knycqCwE3nCtqolmkImD20LMpDtYOinwpg/P/gCo5okzz0wdvoAAAAASUVORK5CYII=',
+    lightningRod: 'iVBORw0KGgoAAAANSUhEUgAAACgAAAAoBAMAAAB+0KVeAAAAKlBMVEVMaXEfICv634nUo0jswlKedTiEXzNuYqlAPG0/OS8yJilfTDVbWYz77bKcDSRNAAAAAXRSTlMAQObYZgAAAAlwSFlzAAAD6AAAA+gBtXtSawAAANlJREFUKM+tkTFSAzEMRaUb+BsIkzKyU1IYkyapdmcvwDDDBRi4QtKmo929AblBTkGOFZcry+WqfPO//L9FtOQwGmC1qeB6JMif00LfcR81I0THPlXCl85RDR8jyspOwye5QkJt7xNCKuo5ZikQxG9zuIqYgoN/VzAjJvJx3pOHDx/g/EGt7D/jXsaLhq/yk7ME/UsPsgWGK1UwAFkLWb6yY+hCJQvMGabs7GlKcAuDMZOXZNwlT8P9/20hjmfrfj5ZiOOvDXm5nRtP7+xGH3Ij5M62aUMGLTt3c9AeYbIA08IAAAAASUVORK5CYII=',
+    reefStaff: 'iVBORw0KGgoAAAANSUhEUgAAACgAAAAoBAMAAAB+0KVeAAAALVBMVEVMaXEfICvXbmD1nYf3uaN10cmvVkw0KjEsmZaARz24gHUug4ZRMDfp+PcsWVphhGDEAAAAAXRSTlMAQObYZgAAAAlwSFlzAAAD6AAAA+gBtXtSawAAASNJREFUKM+tkj1Ow0AQhXdusG/txCgF0s5KkZDSMOsGiYbsihtYIFEFnyBV6lSkQgpFJGpyAWpEzSm4C6axvXbKTPlp3sybH6XOFzhBEDR0yhoi8CmkiA8xMsj0+8hsBzWNl5/NmnTSF54Bne97BbWipS2g8usOhsbQEt8PyFatWXJO43byW23z+q6FmaBeTKrHl7IzgEyKsMLutZB12z73ZeZRXGxn825Qw84JHCC2gwTnOQ9llA137mnq2DNzKHtQUe2lgWyR7EP4BjD9jdCsETsPJIlBFo3ZZHMwgaFMUlAdlwerVaJV9Bzf7b/bBB7CQg+ve1m9DY+jqHrC6A9QfWGoprjbjv5lGj9HYjre21FrivMTkHnEmnGu9IlXhTpv/AElOC43Mu63ZgAAAABJRU5ErkJggg==',
+    mistScepter: 'iVBORw0KGgoAAAANSUhEUgAAACgAAAAoBAMAAAB+0KVeAAAAKlBMVEVMaXEfICv36uG+rsjexKpYl9gpKjlHQlWsjHorW6RSUWw8QGJ6c4n/+/DLGKZbAAAAAXRSTlMAQObYZgAAAAlwSFlzAAAD6AAAA+gBtXtSawAAAOdJREFUKM+t0rEOgkAMBuDDmLhSBGf8j8k4iDXsEDdnBkZ1cDY8gcbJzdnN+AS+ga/AEwku3FkGE+345a7t9arU38IhkugB5H4YoY4OfGAs8DaFpo8qeISVTowE5CHlagbNLTpNkS33wQa+K4eqZ+L7YBNs42SggIj5bKKCbi5z25JzRLZCUsZkvnPImZ7HJVutD3mmuManiSNeZJywjQ41NTi2h1RjXcUeMnlRLMY+2kSu+B0glbhGKr6M8rvEoNjtxe28IJkyv0gLCrkanr6Kg8rv6MfHKe3Yq4NM6S8Pbhd+uau/xAut4iedOWVoxwAAAABJRU5ErkJggg==',
+    worldRootStaff: 'iVBORw0KGgoAAAANSUhEUgAAACgAAAAoBAMAAAB+0KVeAAAALVBMVEVMaXEfICuFXjpKgFCkz4TTqGZLjVA8X0cpNTOwhlBZtFRqm2Po/75cQDLz9eVU6ZnwAAAAAXRSTlMAQObYZgAAAAlwSFlzAAAD6AAAA+gBtXtSawAAAUxJREFUKM+tkr1KA0EUhXfeYM7ujsYkFnMloMUWy0AiWC0MQUiaLEyRMkQSsAsKqRdF8BG2FKzSRrC2DWkiCD6DT+EETPbPTm/5cYZ75tzjOP81AK8w5mtekdW05gwF2W3k98a8+ZaHvu41liHWT7wAlUrQXBUg4BH89WpRsMDQkvXnr8Wh4pmQ4T2oL8YTb7KDbD5zzaaV9K9Hasz3ayL3bCAG/QnU7Acyrafz41QMuskRdvaZbk87IAvxWOvsleqmA9dIiHi/nVmXIdxh8GFOHzJLDrgYpmlKUJl5qzUxEZ2EuZiYjgwBOFA56Pde0411413lgm4sFcl24ngvObgNSbZDzu4v89CGBAsxyvYYY2LJtm6yRcIQyfIpBX0C5ZO7gURSagFcugtLrxGZ2DsvQf/CfrEMGyKWlXLBkKxWkAjVDlLwSzGrxv8237CoQQQ3Hwp2AAAAAElFTkSuQmCC',
+    starlitScepter: 'iVBORw0KGgoAAAANSUhEUgAAACgAAAAoBAMAAAB+0KVeAAAAKlBMVEVMaXEfICvRokn53Xb68eFgQYSud8CtfTxZOkQ0KS16UDDuw6OaaGWLiohNvJFfAAAAAXRSTlMAQObYZgAAAAlwSFlzAAAD6AAAA+gBtXtSawAAAP1JREFUKM+tkjFOw0AQRbM34GtwRJRqBxGgoFhvEh+AuYCRXCDRIGSLliSSJUrfgCIRNWmilCgn4GQEKo/HHUz5tDvz588fDP6vcGKZiwY64Bbdt8OnVJZzDd34sZHRRkNkBUlSBA1DcioX90GP8ZhKCgURb+RYB27Nd5EPMj3Sz5ZWx+yXUfhlwS0I8mcruUZAuyldVSTrPCihmJTvkjx4JameFBAwtEP7mMlHB1K24FcG1EJ19GCvN49p4x13PNr+/OxYjOYXaoc3z2zugyqHueOwtAxVYS9+Web2YdzZFJxn3AdrA2l+92Za0uzLCqLU2wQSoyeqfVn9S30D8kAqqT8nkHsAAAAASUVORK5CYII=',
+    silverAxe: 'iVBORw0KGgoAAAANSUhEUgAAACgAAAAoBAMAAAB+0KVeAAAALVBMVEVMaXEfICuFi6jw5+9MTm3PxdZma4mgobhKQlC+hDX4x2wtKUIyJieCXCxmSTBRgh0DAAAAAXRSTlMAQObYZgAAAAlwSFlzAAAD6AAAA+gBtXtSawAAARhJREFUKM+t0s9OwkAQBvAdfYH92lI1gglbiOcyabxSQgxXIMi5/ukbNN6NB64cfQVvPIJv5rRGdrv1hnvrL/PNTjej1P8dQPtEWOzgl53vMi68UoQ8Kdp5umReGS8tNjG5F+5xZnykutAUPoqZkfS0V1HIYiaRfAAHy1J0odWFgykiwTGQHDHkHHgTrTizeAdFseDt69hiKi2irWk6/GJ8kFmS5zaSVqgeinvBDdzHrIbNAGsXeTTUmBnDLr6soHFmktQiRXmpFQVmndpHwRxSQYHMbvF6ekSnMK8/+k9s0xRNa6Met69psFrC/k80P0iK4s3ShrH9KXS3hm4ei85aXX2+/4V7dHDwse9soKL+V3dVqbuqp51vUs0tJJr+bM4AAAAASUVORK5CYII=',
+    stoneMace: 'iVBORw0KGgoAAAANSUhEUgAAACgAAAAoBAMAAAB+0KVeAAAALVBMVEVMaXEfICvErjDErKFaSFNFNTd5ZWVCNSUzJyt3ZCSiiidiTCiXfnypd0/Lt6vU3gMPAAAAAXRSTlMAQObYZgAAAAlwSFlzAAAD6AAAA+gBtXtSawAAATtJREFUKM+t0r1Kw1AUB/DcN8ixRm2HggdKUjvJgeLQJXixrqktqJ1KaHTIkkAI6NSg4OJgBykdhWLj1kxqJ8ng4uIDuPY5xMXc9HbsGX/cz/85irK+AlBls+lDXYH7S8jgkKgOeSwZKTUa+VPhfDclp//+ICg7aRl/iAKyLWpV7LoToSVgmc4wcHj0bGa7C7S4wKCJ+BJn95dpcYkeIu7F3j9uup8hzjEMTgfZStCuMNG9cdsRPgo+YlKLqo/uQYbFp2pnA6OKSyKObqiLfjslU3in1rabwxr/4gIqcMv50OCci4kUscOTKefHYh7XiWGNJ9wU8wTUX2E+A8ilfhcDQD52dv/9BiyfOoOfmdRdCPuW1PAShrBsbNvXVclwAitwKk1LgbqjFdiTp0076skTyHYG8qgyAGWt9QsXMksSKaqOpgAAAABJRU5ErkJggg==',
+    bronzeAxe: 'iVBORw0KGgoAAAANSUhEUgAAACgAAAAoBAMAAAB+0KVeAAAAHlBMVEVMaXEfICuvY0Dto277uYBtOzBRLy2MTjjOh2E9KCnfJfsOAAAAAXRSTlMAQObYZgAAAAlwSFlzAAAD6AAAA+gBtXtSawAAATRJREFUKM+t0jFXwjAQAODkH/RKW3Tk2oIruaozUJ5zqyCMBXSvDs74HFwZ5D3/rRceTfpSRzLlfe9yueROiAstAPAckrD4eAYHo9c8v3cQgjxXznH5lU+xcAI5DrFwbtnl6oTtBDLjQCwk7C3KQBumMBu0IntTjTHEjNJEKo3D7w1j/1wDEJPCJ5zzRVcW0+VjyjlAQNKgGgG8vCOua/DJIG/CHVKokOIG5xp/1bq8oU9znC+FFR43uoaswYKresDrEzY5JZcc0TJaaJzZv4Jwu4efkp81MSh76lgLeGMc20A15McwxtQ6rWr+H8bEpgR/VHGOEBOaeObjbw860MdsbK/ZZroPgEQDgz6WvJcxke0RBFhp5LmxzeivsHIHS2Z3AB1MVMeE1F3oDubB+29axWXXH/s4NLt+s83VAAAAAElFTkSuQmCC',
+    graniteHammer: 'iVBORw0KGgoAAAANSUhEUgAAACgAAAAoBAMAAAB+0KVeAAAAJFBMVEVMaXEfICt0ZHg3LDy/r7xPQlOekJ5hyrBiiYhiqZdJaGh5tKrvBOjHAAAAAXRSTlMAQObYZgAAAAlwSFlzAAAD6AAAA+gBtXtSawAAARlJREFUKM+t0rFOwzAQBmC7EktZfDWJxNifJhWjZcLAWFmdCVUWJhQkHqBLYKuYssKCGCsWZjbEy+F0aC4cG3jLp/+iO/uU+qdDZKSFUAq1YZn9RD0LCxANLQ1LYAojgngZDaJHISBiVvJg6IJYwzFMd8GIWV+vk+qsw0ewBiL6HJhHxABNHauBj/0EHbrDNuIcfatUeX/crHH6zFBb5y5Ug3sg74ciYz01TfzpqkdNeV08RMs8G598TU9VjYIn07sRXR4Anl9J8vVGpT2/4VdK7+MtOV04ZrrYaKMSbfjj6etN/LR2xYOmjcHYl+P9vCraNcur6XMrXpfascTJlRIrk4ZbuUZpWDixWpNZLTHBCQnUJO13/Mv5BiHnMsyq0ha7AAAAAElFTkSuQmCC',
+    sentinelMace: 'iVBORw0KGgoAAAANSUhEUgAAACgAAAAoBAMAAAB+0KVeAAAALVBMVEVMaXEfICtAQGf5yGLdqU3IjTmqci/94aGMYDlUOjApKEZeRTJuT0IyIyZeXIDIbqrYAAAAAXRSTlMAQObYZgAAAAlwSFlzAAAD6AAAA+gBtXtSawAAATVJREFUKM+tkr1OAlEQhXe0sbyX1VV3QwJHMcEKMuQGy3Ux1CCoxGoLiP0aqSEUtBBJTKy2xE6fQI2dT2Dpm4gkwl2unU755czMmR/L+p+QUgqDnXdvegasdpU0YCXa6a3my5MRcoISYpqwA4R2UYdeUKwDefb15KA8EwbIaQaoGr2MAQbksioFUQp7zHz8KVsL2FRPyDCrtYOr0o8vavQqwDoXgPdrfwHdaRM8YuTtJWy78R0UbB1+ryiuPyODe26HmtPhoA9ssNIn9YZHTn8/XRKkbWUzuth9vRz4lsYofavctxEXdCFx60xOt6NQ3508rc3GbrCvC1MPoaCtTqeWgFk5h48adBGL1SsTDo1LzmDWfITUPDsZdpkMRh7XjIp2d/IbDM3eTjMUpqEPU2iR+a1/iy+9hj3UeBW2qgAAAABJRU5ErkJggg==',
+    coalHatchet: 'iVBORw0KGgoAAAANSUhEUgAAACgAAAAoBAMAAAB+0KVeAAAALVBMVEVMaXEfICvpWiJYLDE4Kjr9mSWOfI9kUWXHRiWFLiv76D36hCCml6jCqC1YSSzPVybiAAAAAXRSTlMAQObYZgAAAAlwSFlzAAAD6AAAA+gBtXtSawAAARdJREFUKM+tkrFOwzAUReM/6G1K3aoTL3RAbJihFVPAEv0BL3StzMKCZJE9EVIYAwsZs1pi4SOYWPgE/oSQSsSNM1SCt/no6l4/3RcE/zTAwGf3Nz7F7fsXOoyN9QcddqRc642MOtKx1nIh0IlpoNjJQs1WmRBlgVbN5JV5FPnz03HZQki5yESaE504SgDLJdUzd8Ig4kmteyPlwJBEKFKaKwdimmeYnnYgRWcIz5VSlQMvCAEelLqufr/PhlH9P6S7kKJ6QUyUte2eWxgM1/a1hdwUP/6ztf1sY7hpMmfWcRwZ2TwOKseRm3iwLdTpJzHw4EjGfuU8ufMbT2L4t9EjZOlRDyTyc9gLFZ4luyyL/Q6zH/5lvgFUWD0hS8zakQAAAABJRU5ErkJggg==',
+    ochreMallet: 'iVBORw0KGgoAAAANSUhEUgAAACgAAAAoBAMAAAB+0KVeAAAAJ1BMVEVMaXEfICvrw4WsgllTMTH248SccE3Ldll4QjtkQzozKCqlW0m/rJLs8QSEAAAAAXRSTlMAQObYZgAAAAlwSFlzAAAD6AAAA+gBtXtSawAAAS9JREFUKM+t0j9Lw0AUAPDcN8jFFppuPlEIuJijgm5pDq/QycK5++9ANyFwAafCDQdOYoU6u2ULBOyH6IfyzNA8e930tvvx3rs/7wXB/yxKqW/r9UnooZTJNhIpAV63rC9nAPC7rENnMKhxhT3ZonhCSN7b7IU2KJ+MfiwxWsy7UMJSh8uinIwvETKAY1GUvdFViPAGPkRj7uWsw0+muBZN7i6xv9EhW+pn0YwPAc670GqquTCpw8fufDqs2JS7KxwhJKK4aFHhSK5rm6dwoGiHsZ6s7NstKIVe3/sqM5uzVF2jx7M7S2nO2AP6kRhOaUgowxWDCM7cllQV/jrb1iIUBZKBtl7T6coYv+e65F7PRZl52eRF1x5GyWLuzVYEyh+4mCnv7IDwbAfuGNc/rW+c2EeRAFqi9QAAAABJRU5ErkJggg==',
+    sandCrusher: 'iVBORw0KGgoAAAANSUhEUgAAACgAAAAoBAMAAAB+0KVeAAAAKlBMVEVMaXEfICv4vkudZSmAVCjMjTObhX1YPC3t3s+plIzXxLdoTELx5Ng4KiMiGJHoAAAAAXRSTlMAQObYZgAAAAlwSFlzAAAD6AAAA+gBtXtSawAAAVBJREFUKM+t0jFPg0AUB3D4BjykcerywMmpORInB1pqok4tEL8BFJ2oICaNgws5SWfq+QGalLEObRNn06GL38hzgWtx7IXpl8fdvf89STrOkgEk/u3bqTcA707ZRxX1Pur7qCKiafcicQMZUSfXbDZ6rWvlNqJjU5ptMwFbiOSG0nnOBFQ9/YJSyuYMKpU1z3na0e+wCPo/VSkMnfV07vvsEztVZYLOV16ERdjFQdUiP+c5uy/LYFijeqabG78sF0vUrfpw5+rNZ+UD/6PCtkfWuc+KVECe0cvIDya3vC8BVWMzG/P+TdKpLg8neL78y4SQOiYwusgLDY6K0JAxTBxiEnIpBKLhOCIcLSFkzX2MI+iZokktV4sBYltE6LvAcwTxifljpKAczkGaRI3h0DwLDg04NgphGzdQft8VSgM/pv/ghK2U5p4raI4rAEhHXb85jVc6ybyDcQAAAABJRU5ErkJggg==',
+    prayerMace: 'iVBORw0KGgoAAAANSUhEUgAAACgAAAAoBAMAAAB+0KVeAAAAKlBMVEVMaXEfICv9wDlYNSmZZDB+TCv95nL4253Fj0D6nCk/KiflvoGydTFaQisgfg/IAAAAAXRSTlMAQObYZgAAAAlwSFlzAAAD6AAAA+gBtXtSawAAASxJREFUKM+tkj9PwzAQxeNv4FcbUQIMHDSCiiWNgCbK0vJnYGtDFtgQRGLslDkUiaKOycKIyMbEQgdWQDB2RnwXKibbYYMbf7rzPb97lvWPxYAqxHOHVyGZEOB1NA0oR9Pa4yHX+yQ1+pv6oqWb4p7WjSflR3FcUlPvhPC86HLtTtddboRFYEjCwfnTRS5vtXnb8ZMk90JXnRbOdpKEcdlTIcVvyZlfuOo461LDeaWioy23t2i3dbrf0XV6LfJzw8+FYUyrhsVskSLxYkCI/gr2DDNrFERT80B2N1uu3EfUM2lOs9hFe2egMxkBJ+1U9+3I5RiLdKBQNowwCwKuVQjqwbJ1yARlFnuYQCpQpgEs9jkBgwpHfBa4ee1Dc+9X/CeHmqAvVOGvUf1DfQPpEDzXpsS2iwAAAABJRU5ErkJggg==',
+    faultHammer: 'iVBORw0KGgoAAAANSUhEUgAAACgAAAAoBAMAAAB+0KVeAAAALVBMVEVMaXEfICtTQ1U3LDuci51mVmeZdFlfLCq+mYH+3Tn9qiZ+MCHacyLOkzNyWlI0ZlbfAAAAAXRSTlMAQObYZgAAAAlwSFlzAAAD6AAAA+gBtXtSawAAAShJREFUKM+t0r9KxEAQBvDkDfJtzuPAKpOLsV3Hk6sE4/oAHidYp/ABrhG8zj8pbSWI7cEJtlpoL8r1op1v4iZy7CZrIeiWP2a+3UzG8/7p+AgcQ0dFTt1YZVG71FdqRC30O0oRoRkrlMo0dmXQaCaieHpvx9bNlL5fywZmFZZvViXGNZ7cTBJTil3eoHTxckVK7SwVrPFpXj73dTYsnL6Wi4cWbh6k80eqPsvCCKu3k77aI4Mhy4/ZTCMZ9ABs3x1T9bAYZsCHlwOR6ERmmOeHhQwTppilqeydDaSgGs2UugUgmHW3QbCokRuROeB/Y2C6c+gXhGxd44mjemKw/xG2crQRveLTWQ4MT901GF6M3IVZP7fuXOKa2nci/ZUk+mEJgd9t65/OF22gQRvh20RaAAAAAElFTkSuQmCC',
+    haloMace: 'iVBORw0KGgoAAAANSUhEUgAAACgAAAAoBAMAAAB+0KVeAAAALVBMVEVMaXEfICv0v07Owc/t4OaonKvMmj+Lf5NdVGKkdCxQOzVzTSg/MSPy5+7ryatdbqLOAAAAAXRSTlMAQObYZgAAAAlwSFlzAAAD6AAAA+gBtXtSawAAASdJREFUKM+tkrFKxEAQhrNvkD9ezkRicSMED0U41iONXfYa4YpD49VJEVArQVmxCx7YWwi2B4LYXe1r+EBuEM2Oe+VNtfPxz/wz7HjexkL4a2Aw+E/wA8FgXb4+D1f9A16bElFarbgLDQAi20sAMDnIUoptrXXrsTzEn1b01FTOPPiB1WBH5XIG5L7p3AlzmeFWZQZa1VJmoVJzG4bTcbEfqj0OJ4govig0kq5nOGrnvtI476f1rxSNJ6rabKTibk7zENXpNRbyBGxNqqujXI7s3eM0vUR4xmFAn6UDk+UQHt4YFNHDizHTkvl83bcTPDLYUzcmFQtWfVy0kq0x6zhp2hRgH/kE5zJiKh0o7si5F2P9UTpwVxXuuUXF3IXJe7PmVgFvo/ENf8Ezc5pFxAgAAAAASUVORK5CYII=',
+  };
+  const weaponIcon = id => `<span class="item-symbol weapon-icon" aria-hidden="true"><img src="data:image/png;base64,${WEAPON_ICON_ART[id]}" alt="" draggable="false"></span>`;
   const image = id => `<img class="sprite" src="${sprite(id)}" alt="" draggable="false">`;
   const back = theme => `<img class="scene-art" src="${landscape(theme)}" alt="" draggable="false">`;
   const rankTag = def => `<span class="rank r${def.rank}" aria-label="${RANKS[def.rank]}ランク">${RANKS[def.rank]}</span>`;
@@ -19906,7 +20358,7 @@ Object.assign(Seimyaku.lateRankSprites, {
   }
 
   const recordLabels = { fresh: '今回初めて図鑑に登録', seen: '図鑑登録済', owned: '入手済', stored: '預かり所にいる' };
-  const battleResult = { win: '勝利', lose: '敗退', fled: '逃走', 'enemy-fled': '魔物が逃走' };
+  const battleResult = { win: '勝利', lose: '敗退', draw: '引き分け', fled: '逃走', 'enemy-fled': '魔物が逃走' };
 
   function recordIcon(type) {
     return `<span class="record-icon ${type}" role="img" aria-label="${recordLabels[type]}" title="${recordLabels[type]}"><i aria-hidden="true"></i></span>`;
@@ -19932,7 +20384,7 @@ Object.assign(Seimyaku.lateRankSprites, {
         ${image(def.id)}${status.length ? `<span class="unit-effects">${status.join(' · ')}</span>` : ''}
         ${planned ? '<span class="planned" aria-label="命令済み">✓</span>' : ''}</div>
       <div class="unit-info"><div class="unit-name"><strong>${esc(unit.name)}</strong><small>Lv.${unit.lv}</small></div>
-        ${unit.fled ? '' : meter(unit.hp, unit.stats.hp, 'hp')}${side === 'ally' ? meter(unit.mp, unit.stats.mp, 'mp') : `<div class="enemy-meta">${elementTag(def)}${enemyRecord(game, def.id)}</div>`}</div>
+        ${unit.fled ? '' : meter(unit.hp, unit.stats.hp, 'hp')}${side === 'ally' || game.battle.kind === 'duel' ? meter(unit.mp, unit.stats.mp, 'mp') : `<div class="enemy-meta">${elementTag(def)}${enemyRecord(game, def.id)}</div>`}</div>
     </${tag}>`;
   }
 
@@ -19941,11 +20393,21 @@ Object.assign(Seimyaku.lateRankSprites, {
     return `<div class="unit-row ${side} largest-${largest}" style="--slots:${slotsUsed(units)}">${units.map(unit => unitCard(unit, side, view, interactive, game)).join('')}</div>`;
   }
 
+  function enemyDisplayOrder(game) {
+    const { run, battle } = game;
+    const { enemies } = battle;
+    if (run.dungeon === STAR_CAVE && battle.kind === 'boss' && enemies.length === 3) {
+      const [leader, left, right] = enemies;
+      return [left, leader, right];
+    }
+    return enemies;
+  }
+
   function manualControls(game, view, unit) {
     const order = view.orders[unit.key];
     const ability = order && ACTIONS[order.action];
     const targets = ability && !ability.all && ability.kind !== 'guard' ?
-      alive(canTargetAlly(ability) ? game.battle.allies : game.battle.enemies) : [];
+      alive(canTargetAlly(ability) ? game.battle.allies : enemyDisplayOrder(game)) : [];
     const target = alive(game.battle.enemies).find(enemy => enemy.key === view.enemyTarget);
     const recruit = game.scoutTarget();
     const canFeed = game.canScout(target);
@@ -19963,7 +20425,7 @@ Object.assign(Seimyaku.lateRankSprites, {
       <div class="tech-options">${pageCount > 1 ? `<div class="tech-pages">${btn('tech-page', '‹ 前', 'data-step="-1"', '', page === 0)}<span>技 ${page + 1} / ${pageCount}</span>${btn('tech-page', '次 ›', 'data-step="1"', '', page >= pageCount - 1)}</div>` : ''}
       ${targets.length > 1 ? `<label class="target-picker">対象 <select data-change="target">${targets.map(candidate =>
         `<option value="${candidate.key}" ${candidate.key === order.target ? 'selected' : ''}>${esc(candidate.name)}</option>`).join('')}</select></label>` : ''}</div>
-      ${game.battle.kind !== 'boss' ? `<div class="scout-strip"><div><b>スカウト</b> ${starTarget ? '<strong>★は配合限定</strong>' :
+      ${!['boss', 'duel'].includes(game.battle.kind) ? `<div class="scout-strip"><div><b>スカウト</b> ${starTarget ? '<strong>★は配合限定</strong>' :
         recruit ? `<strong>${formatScoutRate(game.scoutRate(recruit))}</strong>` : ''}
         <small>${recruit ? '勝利後に ' + recruit.name + ' を勧誘' : starTarget ? '' : game.state.roster.length >= game.state.cap ? '預かり所が満員' : 'この戦闘では勧誘できません'}${game.battle.kind === 'master' ? ' · 肉の効果は通常の20%' : ''}</small></div>
         ${canFeed ? btn('scout-meat', meats.length ? '肉を選ぶ' : '肉がない', '', 'meat-open', !meats.length || game.scoutRate(target) >= .8 || !game.itemAvailableThisTurn()) : ''}</div>` : ''}`;
@@ -19971,7 +20433,8 @@ Object.assign(Seimyaku.lateRankSprites, {
 
   function battleControls(game, view) {
     const { battle, run } = game;
-    const manual = run.kind === 'dungeon' && !view.auto;
+    const duel = run.kind === 'duel';
+    const manual = (run.kind === 'dungeon' || duel) && !view.auto;
     const unit = alive(battle.allies).find(ally => ally.key === view.activeUnit) ?? alive(battle.allies)[0];
     const itemReady = game.itemAvailableThisTurn();
     return `<section class="panel commands">
@@ -19980,9 +20443,9 @@ Object.assign(Seimyaku.lateRankSprites, {
         ${btn('speed', '×' + view.speed, 'aria-label="自動戦闘の速度"', 'speed')}</div></div>
       ${manual ? manualControls(game, view, unit) : `<div class="battle-ai">${alive(battle.allies).map(ally =>
         `<span>${esc(ally.name)} <b>${TACTICS[ally.tactic].name}</b></span>`).join('')}</div>`}
-      <div class="battle-fire">${!run.finalePhase ? btn('flee', run.kind === 'dungeon' ? '逃げる' : '逃げる（棄権）', 'aria-describedby="flee-rule"', 'soft flee-command') : ''}${btn('battle-tactics', '作戦', '', 'soft')}${run.kind === 'dungeon' ? btn('items', itemReady ? '道具' : '道具使用済み', `title="${BATTLE_ITEM_LIMIT}"`, 'soft', !itemReady) : ''}
+      <div class="battle-fire">${duel ? btn('flee', '棄権', '', 'soft flee-command') : !run.finalePhase ? btn('flee', run.kind === 'dungeon' ? '逃げる' : '逃げる（棄権）', 'aria-describedby="flee-rule"', 'soft flee-command') : ''}${btn('battle-tactics', '作戦', '', 'soft')}${run.kind === 'dungeon' ? btn('items', itemReady ? '道具' : '道具使用済み', `title="${BATTLE_ITEM_LIMIT}"`, 'soft', !itemReady) : ''}
         ${!view.auto ? btn('turn', manual ? 'ターン開始 →' : 'AIで1ターン進める →', '', 'primary') : '<span class="muted mini">自動戦闘中</span>'}</div>
-      ${!run.finalePhase ? '<p id="flee-rule" class="flee-rule">逃走成功 50% · 失敗で敵が行動 · 成功時の20%で所持金−10%</p>' : ''}
+      ${!duel && !run.finalePhase ? '<p id="flee-rule" class="flee-rule">逃走成功 50% · 失敗で敵が行動 · 成功時の20%で所持金−10%</p>' : ''}
       ${manual ? '<p class="mini muted command-note">命令は1回目のみ。追加行動と命令なしの仲間は作戦に従います。</p>' : ''}
     </section>`;
   }
@@ -19994,7 +20457,7 @@ Object.assign(Seimyaku.lateRankSprites, {
     const interlude = firstPhaseVictory && !deepInterlude;
     const nextGuardFloor = (run.dungeon?.finalDeep || run.dungeon === STAR_CAVE && battle.kind === 'boss') &&
       battle.outcome === 'win' && !run.ended && !run.floor.final;
-    const label = run.ended ? '灯台街へ戻る →' : deepInterlude ? FINAL_DEEP_BOSS.name + 'に挑む →' :
+    const label = run.ended ? (run.kind === 'duel' ? '格闘場へ戻る →' : '灯台街へ戻る →') : deepInterlude ? FINAL_DEEP_BOSS.name + 'に挑む →' :
       interlude ? '極星眼アストリアに挑む →' :
       nextGuardFloor ? 'B' + (run.floor.number + 1) + 'へ →' : run.kind === 'dungeon' ? '探索を続ける →' : '次の対戦へ →';
     const title = run.result || (battle.caught ? SPECIES[battle.caught].name + 'が仲間になった！' :
@@ -20072,22 +20535,24 @@ Object.assign(Seimyaku.lateRankSprites, {
   function battleScreen(game, view) {
     const { battle, run, state } = game;
     const dungeon = run.kind === 'dungeon';
-    const tactical = dungeon && !view.auto && !battle.outcome;
+    const duel = run.kind === 'duel';
+    const tactical = (dungeon || duel) && !view.auto && !battle.outcome;
+    const outcomeLabel = duel && battle.outcome === 'fled' ? '棄権' : battleResult[battle.outcome];
     return `<main class="active-wrap combat">
       <div class="active-title"><div><p class="muted mini">${game.inTraining() ? '円の間 · ' + run.fights + ' / ' + run.dungeon.battles + '戦目' :
-        dungeon ? run.dungeon.name + ' · B' + run.floor.number : 'AI作戦のみ · HPとMPを次戦へ持ち越し'}</p><h1>${battle.name}</h1></div>
-        <span class="counter combat-counter">${run.finalePhase ? run.finalePhase + '/2 · ' : ''}${battle.outcome ? battleResult[battle.outcome] : 'TURN ' + battle.turn}</span></div>
+        dungeon ? run.dungeon.name + ' · B' + run.floor.number : duel ? '格闘場 · 相手はAI' : 'AI作戦のみ · HPとMPを次戦へ持ち越し'}</p><h1>${esc(battle.name)}</h1></div>
+        <span class="counter combat-counter">${run.finalePhase ? run.finalePhase + '/2 · ' : ''}${battle.outcome ? outcomeLabel : 'TURN ' + battle.turn}</span></div>
       ${dungeon && !run.ended ? discoveryMessage(game, true) : ''}
       ${firstExploration(run, state) && run.fights === 1 && !battle.outcome && battle.turn === 1 && !view.dismissedTutorials.has('battle')
         ? tutorial('battle', 'はじめての戦闘', '攻撃や技を選んで「ターン開始」。野生の魔物は勝つと仲間に誘えることがあり、「肉を選ぶ」で勧誘率が上がります。HPが減ったら「道具」で回復できます。') : ''}
       ${battleBrief(battle, dungeon && !run.ended ? run.floor : null)}
       <div class="battle-layout"><div><section class="battlefield ${slotsUsed(battle.allies) === 1 && slotsUsed(battle.enemies) === 1 ? 'duel' : ''}">
         ${back(dungeon ? run.dungeon.finalDeep ? FINAL_DEEP_FLOORS[run.floor.number - 1].theme : run.dungeon.theme : 'arena')}
-        ${unitRow(battle.enemies, 'enemy', view, tactical, game)}
+        ${unitRow(enemyDisplayOrder(game), 'enemy', view, tactical, game)}
         <div class="clash-mark" aria-hidden="true">✧</div>
         ${unitRow(battle.allies, 'ally', view, tactical, game)}
-        </section><div class="record-legend" aria-label="敵の記録マーク"><span>${recordIcon('fresh')} 初登録</span><span>${recordIcon('seen')} 登録済</span>
-          <span>${recordIcon('owned')} 入手済</span><span>${recordIcon('stored')} 預かり所</span></div>${battle.outcome ? battleEnd(game) : battleControls(game, view)}</div>
+        </section>${duel ? '' : `<div class="record-legend" aria-label="敵の記録マーク"><span>${recordIcon('fresh')} 初登録</span><span>${recordIcon('seen')} 登録済</span>
+          <span>${recordIcon('owned')} 入手済</span><span>${recordIcon('stored')} 預かり所</span></div>`}${battle.outcome ? battleEnd(game) : battleControls(game, view)}</div>
         <section class="panel battle-log"><div class="section-head"><h2>戦闘ログ</h2></div><ol id="battle-log" role="log" aria-label="戦闘ログ">
           ${[...battle.log].reverse().slice(0, 32).map(entry => `<li class="${entry.tone}">${esc(entry.text)}</li>`).join('')}</ol>
           ${run.kind === 'streak' ? `<p class="counter">最高記録 ${fmt(state.best)} 連勝</p>` : ''}
@@ -20108,16 +20573,16 @@ Object.assign(Seimyaku.lateRankSprites, {
     return topbar(game, view) + work;
   }
 
-  const uiFormat = { tutorial, esc, fmt, pct, no, btn, navBtn, itemSymbol, image, back, rankTag, elementTag, none, header, smartFilter, statGrid, traitsList, pages, miniMon, meter, techniqueLabel };
+  const uiFormat = { tutorial, esc, fmt, pct, no, btn, navBtn, itemSymbol, weaponIcon, image, back, rankTag, elementTag, none, header, smartFilter, statGrid, traitsList, pages, miniMon, meter, techniqueLabel };
   Object.assign(Seimyaku, { draw, PAGES, uiFormat, recentBattleLog });
 })();
 
 (() => {
   'use strict';
 
-  const { RANKS, STATS, SIZES, SPECIES, ARENA, ITEMS, WEAPONS, AILMENTS, SKILLS, TRAITS, ELEMENTS, DIFFICULTIES, EVENTS, DEX_REWARDS, DUNGEONS, STAR_CAVE,
-    STARTERS, TACTICS, ACTIONS, RECIPES, battleStats, totalPower, traitsOf, canInheritTrait, slotsUsed, levelCap, monsterLevelCap, xpRequired, expansionCost, offspringOf, breedingPlan, alive, formatScoutRate, BATTLE_ITEM_LIMIT, monsterName } = Seimyaku;
-  const { esc, fmt, no, btn, navBtn, itemSymbol, image, back, rankTag, elementTag, none, header,
+  const { RANKS, STATS, SIZES, SPECIES, ARENA, ITEMS, WEAPONS, isTradableWeapon, AILMENTS, SKILLS, TRAITS, ELEMENTS, DIFFICULTIES, EVENTS, DEX_REWARDS, DUNGEONS, STAR_CAVE,
+    STARTERS, TACTICS, ACTIONS, RECIPES, battleStats, totalPower, traitsOf, canInheritTrait, slotsUsed, levelCap, monsterLevelCap, xpRequired, expansionCost, offspringOf, breedingPlan, alive, formatScoutRate, BATTLE_ITEM_LIMIT, DUEL_TURN_LIMIT, monsterName } = Seimyaku;
+  const { esc, fmt, no, btn, navBtn, itemSymbol, weaponIcon, image, back, rankTag, elementTag, none, header,
     smartFilter, statGrid, traitsList, pages, miniMon, meter, techniqueLabel, tutorial } = Seimyaku.uiFormat;
 
   const BOX_SORT = { party: '編成中から', powerHigh: '総合能力が高い順', powerLow: '総合能力が低い順',
@@ -20183,7 +20648,7 @@ Object.assign(Seimyaku.lateRankSprites, {
           <div><h3>${step} 種</h3>
             ${def ? (status === 'claimed' ? `<p><span class="portrait">${image(def.id)}</span> ${rankTag(def)} <strong>${def.name}</strong> <small>Lv.1・図鑑報酬限定</small></p>` : '<p><span class="portrait">？</span> <strong>？？？？</strong> <small>受け取り後に公開</small></p>') : ''}
             ${Object.entries(reward.items ?? {}).map(([item, amount]) => `<p>${ITEMS[item].name} ×${amount}</p>`).join('')}
-            ${Object.entries(reward.weapons ?? {}).map(([id, amount]) => `<p>${WEAPONS[id].name} ×${amount}<br><small>${weaponStats(WEAPONS[id])} · ${WEAPONS[id].effect}</small></p>`).join('')}
+            ${Object.entries(reward.weapons ?? {}).map(([id, amount]) => `<p class="weapon-caption">${weaponIcon(id)}<span><b>${WEAPONS[id].name} ×${amount}</b><small>${weaponSummary(WEAPONS[id])}</small></span></p>`).join('')}
             ${route ? `<p>${route.name} <small>${game.available(route) ? '探索から入場可能' : '到達時に解放'}</small></p>` : ''}
           </div>
           ${status === 'ready' ? btn('claim-dex-reward', '受け取る', `data-id="${step}" aria-label="${step}種の報酬を受け取る"`, 'primary')
@@ -20406,9 +20871,16 @@ Object.assign(Seimyaku.lateRankSprites, {
   function arena(game) {
     const { state } = game;
     const open = game.canEndgame();
+    const duelReady = game.canStartDuel();
     return header('格闘場', '3連戦。HP・MPを持ち越し、戦闘中もAI作戦を変更できます。') +
+      `<section class="panel duel-panel"><div class="section-head"><h2>編成対戦</h2></div>
+        ${game.finaleDefeated() ? `<p>編成コードを交換して、相手が育てたパーティーのAIと対戦できます。</p>
+        <div class="facility-actions">${btn('duel-challenge', '相手の編成と対戦', '', 'primary', !duelReady)}
+          ${btn('duel-share', '自分の編成を共有', '', 'soft', !duelReady)}</div>
+        ${duelReady ? '' : '<p>仲間を編成すると挑戦できます。</p>'}` : '<p>表の物語をクリアすると解放されます。</p>'}</section>` +
       `<section class="hero arena-hero">${back('arena')}<div class="hero-copy"><h2>無限勝ち抜きバトル</h2><p>${open ? '最高 ' + fmt(state.best) + ' 連勝 · 10戦ごとに強化戦' : '星灯城で表の物語を終えると解放'}</p>
         ${open ? '<p>道具使用不可 · 強化戦に勝つとHP・MP全回復 · 全滅しても道具は保持</p>' : ''}
+        ${open ? '<p>毎勝8%で肉・薬を1個獲得。30勝ごとに継紋の鏡が10%。道具は精算時に受け取れます。</p>' : ''}
         ${open ? btn('streak', '1戦目に挑む →', '', 'primary') : ''}</div></section>
       <div class="section-head arena-head"><h2>ランク戦</h2><span class="counter">${state.arenaWins} / 8 優勝</span></div>
       <p class="mini muted">経験値・賞金なし。景品はF〜Sの再優勝時のみ。全滅しても道具は残ります。</p>
@@ -20420,6 +20892,15 @@ Object.assign(Seimyaku.lateRankSprites, {
           <div><h3>${def.title}</h3><p>${clear ? (i === 0 ? '優勝済 · 景品なし' : '優勝済 · 再優勝で景品') : !unlocked ? RANKS[i-1] + 'ランク優勝で解放' : fixed ? '初回は固定編成' : '強化ランダム編成'}</p></div>
           ${unlocked ? btn('arena', def.fee ? fmt(def.fee) + ' Gで挑戦' : '無料で挑戦', `data-id="${i}"`, clear ? '' : 'soft') : '<span class="lock-label">未解放</span>'}</article>`;
       }).join('')}</div>`;
+  }
+
+  function duelRoster(party) {
+    return `<div class="duel-roster">${party.map(mon => {
+      const def = SPECIES[mon.species];
+      const { hp } = battleStats(mon);
+      return `<div class="mini-mon"><span class="portrait">${image(def.id)}</span><span class="mini-mon-copy">
+        <strong>${esc(monsterName(mon))}</strong><span>Lv.${mon.lv} · ${SIZES[def.size]}サイズ · HP ${fmt(hp)} · ${TACTICS[mon.tactic].name}</span></span>${rankTag(def)}</div>`;
+    }).join('')}</div>`;
   }
 
   function shopRows(game, merchant, page) {
@@ -20440,16 +20921,18 @@ Object.assign(Seimyaku.lateRankSprites, {
 
   const weaponStats = def => ['hp', 'mp', 'atk', 'def', 'spd', 'wis']
     .flatMap((stat, i) => def.stats[stat] ? [STATS[i] + ' ' + (def.stats[stat] > 0 ? '+' : '') + def.stats[stat]] : []).join(' · ');
+  const weaponSummary = def => weaponStats(def) + (def.effect ? ' ／ ' + def.effect : '');
 
   function merchantWeaponRow(game) {
     const offer = game.run?.floor?.merchantOffer;
     if (!offer) return '';
     const { id, sold } = offer;
-    const def = WEAPONS[id];
     const price = game.merchantWeaponPrice(id);
-    return `<div class="shop-row weapon-row"><span class="item-symbol" aria-hidden="true">⚔</span><div>
+    if (!Number.isFinite(price)) return '';
+    const def = WEAPONS[id];
+    return `<div class="shop-row weapon-row">${weaponIcon(id)}<div>
       <h3>${def.name} <small>${sold ? '売り切れ' : '在庫 1'}</small></h3>
-      <p>${weaponStats(def)}${def.effect ? ' ／ ' + def.effect : ''}</p></div>
+      <p>${weaponSummary(def)}</p></div>
       ${sold ? '' : btn('buy-merchant-weapon', fmt(price) + ' G', `data-id="${id}" aria-label="${def.name}を${price} Gで買う"`, 'soft',
         game.state.gold < price || game.state.weapons[id] >= 9999)}</div>`;
   }
@@ -20461,14 +20944,14 @@ Object.assign(Seimyaku.lateRankSprites, {
       const remaining = game.weaponStock(id);
       const total = game.state.weapons[id] ?? 0;
       const price = sell ? Math.floor(def.cost / 2) : def.cost;
-      return `<div class="shop-row weapon-row"><span class="item-symbol" aria-hidden="true">⚔</span><div>
+      return `<div class="shop-row weapon-row">${weaponIcon(id)}<div>
         <h3>${def.name} <small>所持 ${total}${remaining !== total ? ' · 装備中 ' + (total - remaining) : ''}</small></h3>
-        <p>${weaponStats(def)}${def.effect ? ' ／ ' + def.effect : ''}</p></div>
+        <p>${weaponSummary(def)}</p></div>
         ${btn(sell ? 'sell-weapon' : 'buy-weapon', (sell ? '売る ' : '買う ') + fmt(price) + ' G',
           `data-id="${id}"`, 'soft', sell ? remaining < 1 : game.state.gold < price || total >= 9999)}</div>`;
     };
     const allWeapons = Object.entries(WEAPONS);
-    const owned = allWeapons.filter(([id, def]) => Number.isFinite(def.cost) && game.state.weapons[id]);
+    const owned = allWeapons.filter(([id, def]) => isTradableWeapon(def) && game.state.weapons[id]);
     return header('武器屋', '装備は「仲間」の詳細画面から変更できます。') +
       `<div class="display-options weapon-shop-mode" role="group" aria-label="武器屋の取引">
         ${btn('weapon-shop-mode', '買う', `data-id="buy" aria-pressed="${!sell}"`, 'soft')}
@@ -20487,8 +20970,8 @@ Object.assign(Seimyaku.lateRankSprites, {
     const materials = Object.entries(WEAPONS).map(([id, def]) => ({ id, def, count: game.forgeStock(id) }))
       .filter(({ count }) => count > 0).sort((a, b) => b.def.tier - a.def.tier || a.def.name.localeCompare(b.def.name, 'ja'));
     const choose = (field, label, selection, other) => `<label class="forge-material"><span>${label}</span>
-      <select data-change="${field}"><option value="">武器を選ぶ</option>${materials.map(({ id, def, count }) =>
-        `<option value="${id}"${selection === id ? ' selected' : ''}${other === id && count === 1 ? ' disabled' : ''}>${def.name} ×${fmt(count)}</option>`).join('')}</select></label>`;
+      <span class="forge-input">${selection ? weaponIcon(selection) : ''}<select data-change="${field}"><option value="">武器を選ぶ</option>${materials.map(({ id, def, count }) =>
+        `<option value="${id}"${selection === id ? ' selected' : ''}${other === id && count === 1 ? ' disabled' : ''}>${def.name} ×${fmt(count)}</option>`).join('')}</select></span></label>`;
     const { forgeFirst, forgeSecond, forgeResult } = view;
     const result = WEAPONS[forgeResult];
     const enough = materials.reduce((sum, row) => sum + row.count, 0) >= 2;
@@ -20498,8 +20981,8 @@ Object.assign(Seimyaku.lateRankSprites, {
         ${choose('forgeSecond', '素材2', forgeSecond, forgeFirst)}</div>
         <div class="facility-actions">${btn('forge-mix', '2個を使って合成 →', '', 'primary', !game.canForgeWeapons(forgeFirst, forgeSecond))}</div>` :
         none('合成に使える武器が2個必要です。')}
-      ${result ? `<div class="callout forge-result" role="status"><small>合成結果 · ${RANKS[result.tier]}ランク帯</small>
-        <h3>${result.name}</h3><p>${weaponStats(result)}${result.effect ? ' ／ ' + result.effect : ''}</p></div>` : ''}
+      ${result ? `<div class="callout forge-result" role="status"><div class="item-target-header">${weaponIcon(forgeResult)}<div>
+        <small>合成結果 · ${RANKS[result.tier]}ランク帯</small><h3>${result.name}</h3><p>${weaponSummary(result)}</p></div></div></div>` : ''}
     </section>`;
   }
 
@@ -20639,6 +21122,35 @@ Object.assign(Seimyaku.lateRankSprites, {
     return '<p class="mini muted">伸びやすい能力 · <strong>' + def.specialties.map(index => STATS[index]).join(' ／ ') + '</strong></p>';
   }
 
+  function equippableWeapons(game, mon) {
+    return Object.keys(WEAPONS).filter(id => mon.weapon === id || game.weaponStock(id) > 0);
+  }
+
+  function weaponPicker(game, mon, modal) {
+    const weapons = equippableWeapons(game, mon);
+    const id = modal.weapon;
+    if (!weapons.includes(id)) {
+      return `<p><b>${esc(monsterName(mon))}</b> · 装備中 ${WEAPONS[mon.weapon]?.name ?? 'なし'}</p>` +
+        (weapons.length ? `<div class="weapon-pick-list">${weapons.map(weapon => btn('weapon-select',
+          `${weaponIcon(weapon)}<b>${WEAPONS[weapon].name}</b><span class="inventory-count">${weapon === mon.weapon ? '装備中' : '未装備 ×' + fmt(game.weaponStock(weapon))}</span>
+            <span class="inventory-chevron" aria-hidden="true">›</span>`, `data-id="${weapon}"`, 'inventory-row soft')).join('')}</div>` :
+          none('変更できる武器がありません。'));
+    }
+    const weapon = WEAPONS[id];
+    const removing = id === mon.weapon;
+    const current = Object.values(battleStats(mon));
+    const next = Object.values(battleStats({ ...mon, weapon: removing ? undefined : id }));
+    const deltas = STATS.flatMap((name, i) => {
+      const delta = next[i] - current[i];
+      return delta ? [`<div><dt>${name}</dt><dd>${fmt(current[i])} → ${fmt(next[i])} <b class="${delta > 0 ? 'up' : 'down'}">(${delta > 0 ? '+' : ''}${fmt(delta)})</b></dd></div>`] : [];
+    }).join('');
+    return `<div class="inventory-detail"><div class="item-target-header">${weaponIcon(id)}<div>
+      <h3 id="weapon-preview-title" tabindex="-1">${weapon.name}${removing ? ' <small>装備中</small>' : ''}</h3><p>${weaponSummary(weapon)}</p></div></div>
+      ${deltas ? `<dl class="weapon-deltas" aria-label="${removing ? '外した後' : '装備後'}の能力">${deltas}</dl>` : ''}
+      <div class="dialog-actions">${btn('weapon-list', '一覧へ戻る', '', 'soft')}
+        ${btn('weapon-apply', removing ? '装備を外す' : 'この武器を装備', '', 'primary')}</div></div>`;
+  }
+
   function monModal(game, mon, technique) {
     const def = SPECIES[mon.species];
     const atBase = game.atBase();
@@ -20648,7 +21160,6 @@ Object.assign(Seimyaku.lateRankSprites, {
     const cap = monsterLevelCap(mon);
     const nextStats = mon.lv < cap ? Object.values(battleStats({ ...mon, lv: mon.lv + 1 })) : null;
     const weapon = WEAPONS[mon.weapon];
-    const equippable = atBase ? Object.entries(WEAPONS).filter(([id]) => mon.weapon === id || game.weaponStock(id) > 0) : [];
     return `<div class="birth detail-birth"><div class="portrait">${image(def.id)}</div><div>${rankTag(def)} ${elementTag(def)}
       <h3>${esc(monsterName(mon))} ${mon.plus ? '<span>+' + mon.plus + '</span>' : ''}</h3>
       <p>${mon.nickname ? def.name + ' · ' : ''}Lv.${mon.lv} / ${cap} · ${SIZES[def.size]}サイズ · 位階 ${def.id}</p><p>${mon.lv < cap ? '次まで ' + fmt(xpRequired(mon) - mon.xp) + ' EXP' : 'レベル上限に到達'}</p></div></div>
@@ -20661,12 +21172,10 @@ Object.assign(Seimyaku.lateRankSprites, {
           btn('breed-history', '親を振り返る', `data-id="${mon.uid}"`, 'soft') : ''}</div>
       <div class="tactic-select"><label>AI作戦 <select data-change="tactic" data-id="${mon.uid}">${Object.entries(TACTICS).map(([id, tactic]) =>
         `<option value="${id}" ${id === mon.tactic ? 'selected' : ''}>${tactic.name}</option>`).join('')}</select></label><p class="muted mini">${TACTICS[mon.tactic].desc}</p></div>
-      <div class="tactic-select weapon-equip"><h3>武器</h3>
-        ${equippable.length ? `<label><span class="sr-only">装備する武器</span><select data-change="weapon" data-id="${mon.uid}">
-          <option value="">装備なし</option>${equippable.map(([id, def]) => `<option value="${id}" ${id === mon.weapon ? 'selected' : ''}>${def.name} · ${weaponStats(def)}${def.effect ? ' · ' + def.effect : ''}</option>`).join('')}
-        </select></label>` : `<p class="mini muted">${weapon?.name ?? '装備なし'}</p>`}
-        ${weapon ? `<p class="mini muted">${weaponStats(weapon)}${weapon.effect ? ' ／ ' + weapon.effect : ''}</p>` : ''}
-      </div>
+      <section class="weapon-equip"><h3>武器</h3><div class="weapon-equipped">
+        ${weapon ? `<p class="weapon-caption">${weaponIcon(mon.weapon)}<span><b>${weapon.name}</b><small>${weaponSummary(weapon)}</small></span></p>` : '<p class="mini muted">装備なし</p>'}
+        ${atBase && equippableWeapons(game, mon).length ? btn('weapon-picker', '武器を選ぶ', `data-id="${mon.uid}"`, 'soft') : ''}
+      </div></section>
       <h3 class="modal-sub">特性</h3>${traitsList(traitsOf(mon))}
       <div class="section-head modal-sub"><h3>スキル</h3><span class="counter">未配分 ${fmt(mon.sp)} SP</span></div>
       <div class="skill-rows">${skillRows(mon, technique)}</div>
@@ -20868,6 +21377,9 @@ Object.assign(Seimyaku.lateRankSprites, {
       case 'mon':
         if (!mon || (!game.atBase() && !game.expeditionMember(mon.uid))) return '';
         title = '仲間の詳細'; body = monModal(game, mon, modal.technique); break;
+      case 'weapon-picker':
+        if (!mon || !game.atBase()) return '';
+        title = '武器を選ぶ'; body = weaponPicker(game, mon, modal); break;
       case 'rename': {
         if (!mon || !game.atBase()) return '';
         const def = SPECIES[mon.species];
@@ -20947,12 +21459,12 @@ Object.assign(Seimyaku.lateRankSprites, {
       case 'treasure': {
         const { kind, gold, item, weapon, quantity } = modal.id;
         const reward = kind === 'gold' ? `<b>◈ ${fmt(gold)} G</b>` :
-          kind === 'weapon' ? `<b>⚔ ${WEAPONS[weapon].name} ×1</b>` :
+          kind === 'weapon' ? `<b>${weaponIcon(weapon)} ${WEAPONS[weapon].name} ×1</b>` :
           `<b>${itemSymbol(item)} ${ITEMS[item].name} ${quantity ? '×1' : 'は所持上限で入手できなかった'}</b>`;
         title = '宝箱を開けた！';
         body = `<div class="treasure-result"><span class="treasure-icon" aria-hidden="true">▣</span><p>${kind === 'item' && !quantity ? '宝箱の中身を確認した。' : '宝箱から手に入れた！'}</p>
           <div>${reward}</div>${kind === 'item' ? `<small>${ITEMS[item].desc}</small>` : ''}
-          ${kind === 'weapon' ? `<small>${weaponStats(WEAPONS[weapon])} ／ ${WEAPONS[weapon].effect}</small>` : ''}</div>
+          ${kind === 'weapon' ? `<small>${weaponSummary(WEAPONS[weapon])}</small>` : ''}</div>
           <div class="dialog-actions">${btn('close', '探索を続ける', '', 'primary')}</div>`;
         break;
       }
@@ -21035,6 +21547,26 @@ Object.assign(Seimyaku.lateRankSprites, {
         title = '棄権して精算する';
         body = `<p>${game.run.wins}連勝までの報酬を受け取ります。次の挑戦は1戦目からです。</p>${actions('retire', '棄権・精算')}`;
         break;
+      case 'duel-share':
+        title = '自分の編成を共有';
+        body = `<p>現在の編成を相手に送れます。育成・装備・AI作戦は発行時点の内容です。</p>${duelRoster(game.party)}
+          <label for="duel-share-code">${modal.isLink ? '対戦リンク' : '編成コード'}</label>
+          <textarea id="duel-share-code" class="duel-code" readonly spellcheck="false">${esc(modal.code)}</textarea>
+          ${actions('duel-copy', 'コピーする')}`;
+        break;
+      case 'duel-challenge':
+        title = '編成対戦';
+        if (modal.rivals) {
+          body = `<h3>相手の編成</h3>${duelRoster(modal.rivals)}<h3>自分の編成</h3>${duelRoster(game.party)}
+            <p>HP・MP全快で1戦。道具なし、${DUEL_TURN_LIMIT}ターンで引き分け。</p>
+            <div class="dialog-actions">${btn('duel-edit', 'コードを変える')}${btn('duel-start', '対戦を始める →', '', 'primary')}</div>`;
+        } else {
+          body = `<p>相手から届いた編成コードか対戦リンクを貼り付けてください。</p>
+            <label for="duel-code">編成コード・対戦リンク</label>
+            <textarea id="duel-code" class="duel-code" maxlength="8192" spellcheck="false" autocomplete="off" autocapitalize="off">${esc(modal.code ?? '')}</textarea>
+            ${modal.error ? `<p class="callout danger" role="alert">${esc(modal.error)}</p>` : ''}${actions('duel-review', '編成を確認 →')}`;
+        }
+        break;
       case 'parent':
         title = '親' + (modal.id ? 'B' : 'A') + 'を選ぶ'; body = parentsModal(game, view, modal.id); break;
       case 'settings':
@@ -21056,11 +21588,12 @@ Object.assign(Seimyaku.lateRankSprites, {
       case 'reset':
         title = '新しい冒険を始める'; body = '<p>冒険を始めると現在のセーブを上書きします。</p>' + actions('reset', '選択画面へ', '', 'danger-btn'); break;
     }
-    const dialogClass = ['bag', 'items'].includes(modal.type) ? ' inventory-dialog' :
+    const inventoryLayout = ['bag', 'items', 'weapon-picker'].includes(modal.type);
+    const dialogClass = inventoryLayout ? ' inventory-dialog' :
       modal.type === 'parent' ? ' parent-dialog' : modal.type === 'breed-history' ? ' lineage-dialog' : '';
     return `<div class="modal-layer"${modal.type === 'floor-event' ? '' : ' data-overlay'}><section class="modal${dialogClass}" role="dialog" aria-modal="true" aria-labelledby="dialog-title" tabindex="-1">
       <header><h2 id="dialog-title">${title}</h2>${btn('close', '×', 'aria-label="閉じる"', 'icon-btn')}</header>
-      <div class="modal-body${['bag', 'items'].includes(modal.type) ? ' inventory-scroll' : ''}">${body}</div></section></div>`;
+      <div class="modal-body${inventoryLayout ? ' inventory-scroll' : ''}">${body}</div></section></div>`;
   }
 
   Object.assign(Seimyaku, { panels: { box, breed: breedPage, arena, shop, armory, forge: forgePage, dex },
@@ -21071,7 +21604,7 @@ Object.assign(Seimyaku.lateRankSprites, {
   'use strict';
 
   const { Vault, Game, MusicPlayer, SoundEffects, battleSoundSequence, musicScene, ACTIONS, ITEMS, SPECIES, SAVE_KEYS, parseSaveBackup, PAGES, techniques, alive, canTargetAlly, fraction,
-    RANKS, TRAINING_ROOMS, STAR_CAVE, ITEM_GROUPS, breedingPlan, breedingRecommendations, draw, dialog } = Seimyaku;
+    RANKS, WEAPONS, TRAINING_ROOMS, STAR_CAVE, ITEM_GROUPS, breedingPlan, breedingRecommendations, encodeDuelParty, decodeDuelParty, draw, dialog } = Seimyaku;
   const root = document.getElementById('app');
   const overlay = document.getElementById('overlay');
   const announce = document.getElementById('announce');
@@ -21089,6 +21622,7 @@ Object.assign(Seimyaku.lateRankSprites, {
     breedSpUid: 0, breedSpDetail: null, breedNewborn: 0, breedItemsOpen: false,
     breedSkills: null, breedSkillDetail: null, swapTrait: '', swapSlot: 0, kinParent: '', breedHistoryPage: 0, breedGeneration: 0, weaponShopMode: 'buy',
     auto: false, speed: 1, activeUnit: null, enemyTarget: null, orders: {}, techPage: 0, historyPage: 0, merchantPage: 0, musicPreview: null, meatOpenPoint: null,
+    duelCode: '',
   });
   let view = makeView();
   let backupRead = 0;
@@ -21269,6 +21803,44 @@ Object.assign(Seimyaku.lateRankSprites, {
     view.modal = { type, id };
   }
 
+  function reviewDuelCode(code) {
+    const modal = view.modal;
+    modal.code = code.slice(0, 8192);
+    try {
+      modal.rivals = decodeDuelParty(code);
+      modal.error = '';
+      view.duelCode = modal.code;
+    } catch (error) {
+      modal.rivals = null;
+      modal.error = error.message;
+    }
+  }
+
+  function openSharedDuel() {
+    if (view.blocked || view.modal || !location.hash.startsWith('#duel=') || !game.atBase?.() || game.state.awaitingStarter) return false;
+    view.page = 'arena';
+    if (game.canStartDuel()) {
+      open('duel-challenge');
+      reviewDuelCode(location.hash);
+    }
+    return true;
+  }
+
+  function copyDuelText() {
+    const field = document.getElementById('duel-share-code');
+    if (!field) return;
+    const done = () => showNotice('コピーしました。');
+    const selectToCopy = () => {
+      if (!field.isConnected) return;
+      field.focus();
+      field.select();
+      try { if (document.execCommand('copy')) { done(); return; } } catch {}
+      showNotice('選択したテキストをコピーしてください。');
+    };
+    if (navigator.clipboard?.writeText) void navigator.clipboard.writeText(field.value).then(done, selectToCopy);
+    else selectToCopy();
+  }
+
   function openParentPicker(index) {
     view.parentPage = 0;
     view.parentFiltersOpen = false;
@@ -21322,6 +21894,8 @@ Object.assign(Seimyaku.lateRankSprites, {
     const id = info.id;
     const number = Number(id);
     const inventory = ['bag', 'items'].includes(view.modal?.type) ? view.modal : null;
+    const weaponPicker = view.modal?.type === 'weapon-picker' ? view.modal : null;
+    const previousWeaponChoice = weaponPicker?.weapon;
     const previousFloor = game.run?.floor;
     const previous = game.battle;
     const outcome = previous?.outcome;
@@ -21369,6 +21943,7 @@ Object.assign(Seimyaku.lateRankSprites, {
         case 'receive-starter':
           if (view.page === 'castle' && view.audience && game.receiveStarter(view.starter)) {
             view.starter = 0;
+            openSharedDuel();
             resetScroll = true;
           }
           break;
@@ -21392,7 +21967,7 @@ Object.assign(Seimyaku.lateRankSprites, {
           const overwrite = Boolean(game.state || game.corrupt);
           if (modal?.type !== (overwrite ? 'save-overwrite' : 'save-import')) break;
           try {
-            if (game.importSave(modal.backup)) { view = makeView(); resetScroll = true; }
+            if (game.importSave(modal.backup)) { view = makeView(); openSharedDuel(); resetScroll = true; }
           } catch (error) {
             if (error.code !== 'save') throw error;
             game.notice = error.message;
@@ -21563,6 +22138,41 @@ Object.assign(Seimyaku.lateRankSprites, {
           resetScroll = game.startArena(number);
           if (resetScroll) music.positions.delete('arena');
           break;
+        case 'duel-share':
+          if (game.canStartDuel()) {
+            try {
+              const code = encodeDuelParty(game.party);
+              open('duel-share');
+              view.modal.isLink = ['https:', 'http:'].includes(location.protocol);
+              if (view.modal.isLink) {
+                const link = new URL(location.href);
+                link.search = '';
+                link.hash = 'duel=' + code;
+                view.modal.code = link.href;
+              } else view.modal.code = code;
+            } catch (error) { game.notice = error.message; }
+          }
+          break;
+        case 'duel-copy': if (view.modal?.type === 'duel-share') copyDuelText(); return;
+        case 'duel-challenge':
+          if (game.canStartDuel()) {
+            open('duel-challenge');
+            view.modal.code = view.duelCode || (location.hash.startsWith('#duel=') ? location.hash.slice(0, 8192) : '');
+          }
+          break;
+        case 'duel-review':
+          if (view.modal?.type === 'duel-challenge') reviewDuelCode(document.getElementById('duel-code')?.value ?? '');
+          break;
+        case 'duel-edit':
+          if (view.modal?.type === 'duel-challenge') view.modal.rivals = null;
+          break;
+        case 'duel-start':
+          if (view.modal?.type === 'duel-challenge' && view.modal.rivals && game.startDuel(view.modal.code)) {
+            view.modal = null;
+            resetScroll = true;
+            music.positions.delete('arena');
+          }
+          break;
         case 'streak': resetScroll = game.startStreak(); break;
         case 'unit': if (view.activeUnit !== id) view.techPage = 0; view.activeUnit = id; break;
         case 'aim':
@@ -21602,13 +22212,16 @@ Object.assign(Seimyaku.lateRankSprites, {
         case 'castle-report': {
           const report = action === 'castle-report';
           const ended = game.run?.ended;
+          const duel = game.run?.kind === 'duel';
+          const frontClear = ended && game.run.dungeon?.finale && game.battle?.outcome === 'win';
           if (report && (!ended || (!game.run.firstArenaWin && !game.run.reportToCastle))) break;
           if (!game.nextBattle()) break;
           if (ended) {
-            view.page = report ? 'castle' : 'home';
+            view.page = report ? 'castle' : duel ? 'arena' : 'home';
             view.audience = report;
             view.castleChapter = '';
             if (report) game.visitCastle();
+            else if (frontClear) openSharedDuel();
           }
           resetScroll = true;
           break;
@@ -21618,6 +22231,33 @@ Object.assign(Seimyaku.lateRankSprites, {
         case 'mon':
           if (game.monster(number) && (game.atBase() || game.expeditionMember(number))) open('mon', number);
           break;
+        case 'weapon-picker': {
+          if (!game.atBase() || view.modal?.type !== 'mon' || view.modal.id !== number || !game.monster(number)) break;
+          const returnTo = view.modal;
+          const returnScroll = overlay.querySelector('.modal')?.scrollTop ?? 0;
+          open('weapon-picker', number);
+          Object.assign(view.modal, { returnTo, returnScroll });
+          break;
+        }
+        case 'weapon-select': {
+          if (!weaponPicker || !Object.hasOwn(WEAPONS, id) || !game.atBase()) break;
+          const mon = game.monster(weaponPicker.id);
+          if (!mon || (id !== mon.weapon && game.weaponStock(id) < 1)) break;
+          weaponPicker.listScroll = overlay.querySelector('.inventory-scroll')?.scrollTop ?? 0;
+          weaponPicker.weapon = id;
+          break;
+        }
+        case 'weapon-list':
+          if (weaponPicker) weaponPicker.weapon = undefined;
+          break;
+        case 'weapon-apply': {
+          if (!weaponPicker?.weapon || !game.atBase()) break;
+          const mon = game.monster(weaponPicker.id);
+          if (mon && game.equipWeapon(mon.uid, mon.weapon === weaponPicker.weapon ? '' : weaponPicker.weapon)) {
+            view.modal = weaponPicker.returnTo;
+          }
+          break;
+        }
         case 'ask-rename': {
           if (!game.atBase() || view.modal?.type !== 'mon' || view.modal.id !== number) break;
           const returnTo = view.modal;
@@ -21831,6 +22471,16 @@ Object.assign(Seimyaku.lateRankSprites, {
       showNotice(game.notice);
       render({ resetScroll });
       if (action === 'item-category') overlay.querySelector('.inventory-scroll')?.scrollTo(0, 0);
+      if (weaponPicker && view.modal === weaponPicker.returnTo) {
+        overlay.querySelector('.modal')?.scrollTo(0, weaponPicker.returnScroll);
+        (overlay.querySelector('[data-act="weapon-picker"]') ?? overlay.querySelector('.modal'))?.focus({ preventScroll: true });
+      } else if (weaponPicker && action === 'weapon-select' && weaponPicker.weapon && weaponPicker.weapon !== previousWeaponChoice) {
+        overlay.querySelector('.inventory-scroll')?.scrollTo(0, 0);
+        document.getElementById('weapon-preview-title')?.focus({ preventScroll: true });
+      } else if (weaponPicker && action === 'weapon-list' && previousWeaponChoice) {
+        overlay.querySelector('.inventory-scroll')?.scrollTo(0, weaponPicker.listScroll);
+        overlay.querySelector(`[data-act="weapon-select"][data-id="${previousWeaponChoice}"]`)?.focus({ preventScroll: true });
+      }
       if (action === 'rename' && view.modal?.type === 'rename') document.getElementById('nickname')?.focus();
       if (action === 'paginate' && id === 'box') {
         const toolbar = root.querySelector('.box-toolbar');
@@ -21881,7 +22531,6 @@ Object.assign(Seimyaku.lateRankSprites, {
       if (field === 'musicVolume') game.setMusic(game.state.music, Number(control.value));
       else if (field === 'battleTactic') game.battleTactic(Number(control.dataset.id), control.value);
       else if (field === 'tactic') game.tactic(Number(control.dataset.id), control.value);
-      else if (field === 'weapon') game.equipWeapon(Number(control.dataset.id), control.value);
       else if (field === 'target') {
         const order = view.orders[view.activeUnit];
         if (order) order.target = control.value;
@@ -21930,7 +22579,7 @@ Object.assign(Seimyaku.lateRankSprites, {
     if (view.modal) {
       if (event.key === 'Escape') handle('close', {});
       if (event.key === 'Tab') {
-        const controls = [...overlay.querySelectorAll('button:not(:disabled), input, select, summary')];
+        const controls = [...overlay.querySelectorAll('button:not(:disabled), input, textarea, select, summary')];
         if (event.shiftKey && document.activeElement === controls[0]) {
           event.preventDefault(); controls.at(-1)?.focus();
         } else if (!event.shiftKey && document.activeElement === controls.at(-1)) {
@@ -21962,9 +22611,11 @@ Object.assign(Seimyaku.lateRankSprites, {
   });
   window.addEventListener('pagehide', () => { void music.suspend().catch(() => {}); });
   window.addEventListener('pageshow', () => { if (music.unlocked) music.unlock(); });
+  window.addEventListener('hashchange', () => { if (openSharedDuel()) render({ resetScroll: true }); });
 
   if (game.battle) syncBattle(null);
   else if (game.run?.floor?.master?.pending) open('master');
+  else openSharedDuel();
   render();
   showNotice(game.notice);
 })();
